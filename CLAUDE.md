@@ -32,6 +32,7 @@ Publicación: GitHub Pages → `https://innapufv.github.io/formacion-ia/<carpeta
 | `ia-ola-o-tsunami/` | Conferencia Jon Hernández (YouTube) | pages/ia-ola-o-tsunami |
 | `educacion-conciencia-razon/` | Conferencia Francesc Torralba (YouTube) | pages/educacion-universitaria-conciencia-y-razon-en-tiempos-de-inteligencia-artificial |
 | `ciclo-instituto-newman/` | Instituto John Henry Newman (2 vídeos YouTube) | pages/ciclo-instituto-newman |
+| `acciones-necesarias/` | Acciones necesarias (las 4 acciones del apartado 2 de la guía de evaluación, en acordeón de una en una; imágenes del banner en la carpeta; iframe 2060) | pages/acciones-necesarias |
 | `red-subterrania/` | La Red SubterranIA (vídeo Kaltura + texto) | pages/la-red-subterrania |
 | `que-piensan-alumnos/` | ¿Qué piensan los alumnos? (telas de araña por facultad en modal + World Café → vista previa en Canvas) | pages/que-piensan-los-alumnos-sobre-la-ia |
 | `pildoras-formativas/` | Píldoras formativas (10 vídeos en modal, datos en `const PILDORAS`) | pages/pildoras-formativas |

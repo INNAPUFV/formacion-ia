@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- No indexar en buscadores -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Acciones necesarias · UFV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Playfair+Display:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ufv.css?v=202610051045">
+<style>
+  /* Contenido tomado de la guía «La evaluación UFV en tiempos de IA» · apartado 2 */
+  .acciones{padding-block:32px 40px}
+  .acciones .intro{color:var(--muted); font-size:1.02rem; line-height:1.6; max-width:72ch; margin:0}
+  .aias-fold{border:1px solid var(--line); border-radius:var(--radius); background:#fff; overflow:hidden; margin-top:16px}
+  .aias-fold > summary{list-style:none; cursor:pointer; padding:18px 22px; display:flex; align-items:center; gap:16px;
+    font-family:var(--font-title); font-weight:500; font-size:1.15rem; line-height:1.3; color:var(--heading); transition:background .18s,color .18s}
+  .aias-fold > summary::-webkit-details-marker{display:none}
+  .aias-fold > summary:hover{background:var(--card-hover)}
+  .aias-fold[open] > summary{border-bottom:1px solid var(--line)}
+  .fold-num{flex:none; font-family:var(--font-title); font-weight:600; font-size:1.6rem; line-height:1; color:var(--ufv-primary);
+    padding-bottom:6px; border-bottom:3px solid var(--ufv-sky)}
+  .fold-t{flex:1; min-width:0}
+  .aias-fold .fic{flex:none; color:var(--ufv-accent); font-family:var(--font-slab); font-size:1.5rem; line-height:1; transition:transform .2s}
+  .aias-fold[open] .fic{transform:rotate(45deg)}
+  .aias-foldbody{padding:20px 22px 24px}
+  .aias-sub{color:var(--muted); font-size:.96rem; line-height:1.6; margin:0 0 18px}
+  .aias-scale{display:grid; grid-template-columns:repeat(5,1fr); gap:10px}
+  .aias-card{background:#f2f3f5; border-radius:12px; padding:16px; border-top:4px solid var(--lvl,#649eff)}
+  .aias-card .num{font-family:var(--font-slab); font-weight:700; font-size:1.1rem; color:var(--lvl,#649eff)}
+  .aias-card h4{font-family:var(--font-slab); font-size:.95rem; line-height:1.25; color:var(--heading); margin:6px 0 8px}
+  .aias-card p{font-size:.84rem; line-height:1.5; margin:0}
+  .aias-card .sf{font-family:var(--font-slab); font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ufv-accent); display:block; margin-top:10px}
+  .aias-card .sf-text{font-size:.82rem; color:var(--muted); margin:2px 0 0}
+  .aias-key{display:flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:space-between; background:#eef3fa; border-radius:12px; padding:18px 22px; margin-top:18px}
+  .aias-key h4{font-family:var(--font-slab); color:var(--heading); margin:0 0 4px; font-size:1rem}
+  .aias-key p{margin:0; font-size:.92rem; line-height:1.55; max-width:62ch}
+  .aias-source{font-size:.78rem; color:var(--muted); margin:14px 0 0}
+  .btn.small{padding:9px 18px; font-size:.84rem}
+  .legal-text h4{font-family:var(--font-slab); color:var(--heading); text-transform:uppercase; letter-spacing:.04em; font-size:.95rem; margin:0 0 14px}
+  .legal-text p{font-size:.95rem; line-height:1.65; margin:0 0 14px}
+  .legal-text b{color:var(--ufv-primary)}
+  .legal-text ol.legal-sub{margin:0 0 14px; padding-left:24px}
+  .legal-text ol.legal-sub li{font-size:.93rem; line-height:1.6; margin-bottom:8px; padding-left:4px}
+  .note{border-left:4px solid var(--ufv-accent); background:#eef3fa; padding:14px 18px; border-radius:0 12px 12px 0; font-size:.96rem; line-height:1.6; margin:0}
+  .note strong{color:var(--ufv-primary)}
+  .grid{display:grid; gap:16px} .cols-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:#f2f3f5; border-radius:var(--radius); padding:22px}
+  .card h3{font-family:var(--font-slab); font-size:1.02rem; color:var(--heading); margin:0 0 8px}
+  .card ul.small{font-size:.92rem; line-height:1.55; color:var(--fg); margin:0; padding-left:20px}
+  .card ul.small li{margin-bottom:6px}
+  .ico-wrap{width:44px; height:44px; border-radius:12px; background:#fff; display:grid; place-items:center; margin-bottom:12px}
+  .ico-wrap svg{width:24px; height:24px; stroke:var(--ufv-primary); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+  @media (max-width:760px){ .aias-scale{grid-template-columns:1fr 1fr} }
+  @media (max-width:620px){ .aias-scale,.cols-2{grid-template-columns:1fr} .aias-fold > summary{padding:16px; font-size:1.05rem} .aias-foldbody{padding:16px} }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="container">
+      <a class="back-link" href="#" data-enlace="volver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Acompañar a mis alumnos</a>
+      <p class="eyebrow">Consejos</p>
+      <h1>Acciones necesarias</h1>
+      <p class="sub">Cuatro acciones que has de tener en cuenta con tus alumnos ante el uso de la IA en tu asignatura.</p>
+    </div>
+  </section>
+
+  <section class="acciones">
+    <div class="container">
+      <p class="intro">Despliega cada acción para ver cómo llevarla a cabo.</p>
+
+<!-- ====== DESARROLLO DE LA ACCIÓN 1 · Escala de uso de IA (AIAS) ====== -->
+    <details class="aias-fold">
+      <summary><span class="fold-num" aria-hidden="true">01</span><span class="fold-t">Explicar en clase qué usos de la IA están permitidos y cuáles no.</span><span class="fic" aria-hidden="true">+</span></summary>
+      <div class="aias-foldbody">
+        <p class="aias-sub">Una escala orientativa para comunicar al estudiante cuánto puede intervenir la IA en una tarea y qué responsabilidad conserva el alumno.</p>
+
+        <div class="aias-scale" role="list" aria-label="Escala de uso de IA en evaluación">
+          <div class="aias-card" style="--lvl:#8fb3dd" role="listitem">
+            <span class="num">01</span>
+            <h4>Sin IA</h4>
+            <p>La tarea se realiza sin asistencia de IA.</p>
+            <span class="sf">Sirve para</span>
+            <p class="sf-text">Comprobar comprensión, memoria, razonamiento propio o desempeño personal.</p>
+          </div>
+          <div class="aias-card" style="--lvl:#649eff" role="listitem">
+            <span class="num">02</span>
+            <h4>Planificación con IA</h4>
+            <p>La IA puede ayudar antes de la entrega final.</p>
+            <span class="sf">Sirve para</span>
+            <p class="sf-text">Lluvia de ideas, esquemas, preguntas iniciales o planificación.</p>
+          </div>
+          <div class="aias-card" style="--lvl:#2f6fc4" role="listitem">
+            <span class="num">03</span>
+            <h4>Colaboración con IA</h4>
+            <p>La IA acompaña partes del proceso.</p>
+            <span class="sf">Sirve para</span>
+            <p class="sf-text">Revisar, contrastar, mejorar borradores o recibir feedback inicial.</p>
+          </div>
+          <div class="aias-card" style="--lvl:#003865" role="listitem">
+            <span class="num">04</span>
+            <h4>IA integrada</h4>
+            <p>La IA puede utilizarse ampliamente en la tarea.</p>
+            <span class="sf">Sirve para</span>
+            <p class="sf-text">Proyectos avanzados donde se evalúa el criterio de uso, no solo el producto.</p>
+          </div>
+          <div class="aias-card" style="--lvl:#001a33" role="listitem">
+            <span class="num">05</span>
+            <h4>Exploración con IA</h4>
+            <p>La IA forma parte del diseño creativo o experimental.</p>
+            <span class="sf">Sirve para</span>
+            <p class="sf-text">Investigar nuevos formatos, prototipos o soluciones con supervisión docente.</p>
+          </div>
+        </div>
+
+        <div class="aias-key">
+          <div>
+            <h4>Idea clave</h4>
+            <p>No se trata solo de permitir o prohibir IA, sino de hacer explícito qué papel tiene, qué debe demostrar el alumno y cómo se protege el aprendizaje.</p>
+          </div>
+          <a class="btn small" href="https://leonfurze.com/2024/05/20/the-ai-assessment-scale-in-action-examples-from-k-12-and-higher-education-across-the-world/" target="_blank" rel="noopener noreferrer" aria-label="Ver ejemplos internacionales de la AI Assessment Scale en la web de Leon Furze">Ver ejemplos y profundizar</a>
+        </div>
+
+        <p class="aias-source">Fuente: adaptación visual inspirada en la AI Assessment Scale de Perkins, Furze, Roe y MacVaugh. Véase Leon Furze, <em>The AI Assessment Scale in Action</em>.</p>
+      </div>
+    </details>
+
+    <!-- ====== DESARROLLO DE LA ACCIÓN 2 · Apartado de la guía docente ====== -->
+    <details class="aias-fold">
+      <summary><span class="fold-num" aria-hidden="true">02</span><span class="fold-t">Comentar el apartado de la guía docente referido a la IA.</span><span class="fic" aria-hidden="true">+</span></summary>
+      <div class="aias-foldbody">
+        <p class="aias-sub">Este es el texto que figura en la guía docente sobre el uso de la IA y que conviene comentar con el alumnado.</p>
+        <div class="legal-text">
+          <h4>Uso ético y responsable de la inteligencia artificial</h4>
+          <p><b>1.</b> El régimen de uso de cualquier sistema o servicios de Inteligencia Artificial (IA) vendrá determinado por el criterio del profesor, pudiendo ser utilizada solo en la forma y supuestos en que así lo indique y, en todo caso, con sujeción a los siguientes principios:</p>
+          <ol class="legal-sub" type="a">
+            <li>El uso de sistemas o servicios de IA deberá acompañarse de una reflexión crítica por parte del alumno sobre su impacto y/o limitaciones en el desarrollo de la tarea o trabajo encomendado.</li>
+            <li>Se justificará la elección de los sistemas o servicios de IA utilizados, explicando sus ventajas respecto a otras herramientas o métodos de obtención de la información. Se describirá con el mayor detalle posible el modelo elegido y la versión de IA utilizada.</li>
+            <li>El uso de sistemas o servicios de IA debe ser citado adecuadamente por el alumno, especificando en qué partes del trabajo se ha utilizado, así como el proceso creativo desarrollado. Puedes consultar el formato de citas y ejemplos de uso en la <a href="https://www.ufv.es/gestion-de-la-informacion_biblioteca/" target="_blank" rel="noopener noreferrer">web de la Biblioteca</a>.</li>
+            <li>Se contrastarán siempre los resultados obtenidos a través de sistemas o servicios de IA. Como autor, el alumno es responsable de su trabajo y de la legitimidad de las fuentes utilizadas en el mismo.</li>
+          </ol>
+          <p><b>2.</b> En todo caso, el uso de sistemas o servicios de IA deberá respetar siempre y en todo momento los principios de uso responsable y ético que rigen en la universidad y que pueden consultarse en la Guía de Buen Uso de la Inteligencia Artificial en los Estudios de la UFV. Además, el profesor podrá recabar del alumno otro tipo de compromisos individuales cuando así lo estime necesario.</p>
+          <p><b>3.</b> Sin perjuicio de lo anterior, en caso de duda sobre el uso ético y responsable de cualquier sistema o servicio de IA, el profesor podrá optar por la presentación oral de cualquier trabajo o entrega parcial solicitado al alumno, siendo esta la evaluación prevalente sobre cualquier otra prevista en la Guía Docente. En dicha defensa oral, el alumno deberá demostrar su conocimiento de la materia, justificando sus decisiones y el desarrollo de su trabajo.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- ====== DESARROLLO DE LA ACCIÓN 3 · Banner para Canvas ====== -->
+    <details class="aias-fold">
+      <summary><span class="fold-num" aria-hidden="true">03</span><span class="fold-t">Poner en Canvas un espacio visible con las normas de uso de la IA en la asignatura.</span><span class="fic" aria-hidden="true">+</span></summary>
+      <div class="aias-foldbody">
+        <p class="aias-sub">Banner listo para colocar en la página de inicio de tu Canvas. Descárgalo y súbelo a tu asignatura.</p>
+
+        <img src="banner-normas-ia-canvas.jpg" alt="Banner «Normas del uso de la IA en la asignatura» — UFV"
+             style="width:100%; display:block; border:1px solid var(--ufv-line); border-radius:12px; margin-bottom:16px;">
+        <a class="btn small" href="banner-normas-ia-canvas.jpg" download="banner-normas-ia-canvas.jpg">Descargar banner para Canvas</a>
+
+        <p class="aias-sub" style="margin-top:24px;">Así queda el banner incrustado en la página de inicio de tu Canvas. Recuerda enlazar el banner a tu documento con las normas.</p>
+
+        <figure style="margin:0 0 4px;">
+          <img src="ejemplo-banner-canvas.jpg" alt="Ejemplo de cómo se ve el banner incrustado en la página de inicio de Canvas"
+               style="width:100%; display:block; border:1px solid var(--ufv-line); border-radius:12px;">
+          <figcaption style="font-size:.82rem; color:var(--ufv-muted); margin-top:8px;">Ejemplo de incrustación en Canvas. Enlaza el banner a tu documento con las normas.</figcaption>
+        </figure>
+
+        <div class="aias-key" style="margin-top:22px;">
+          <div>
+            <h4>Para inspirar tus normas de uso</h4>
+            <p>Apóyate en los pilares y principios de la Guía de buen uso de la IA en los estudios de la UFV.</p>
+          </div>
+          <a class="btn small" href="https://rise.articulate.com/share/Ceby61pT9CIVi5WWZXz-TjrMqa7IcWAv#/" target="_blank" rel="noopener noreferrer">Los pilares y principios de la guía de buen uso</a>
+        </div>
+      </div>
+    </details>
+
+    <!-- ====== DESARROLLO DE LA ACCIÓN 4 · Evidencias sólidas ====== -->
+    <details class="aias-fold">
+      <summary><span class="fold-num" aria-hidden="true">04</span><span class="fold-t">Asegurar evidencias sólidas en las actividades con más peso en la nota.</span><span class="fic" aria-hidden="true">+</span></summary>
+      <div class="aias-foldbody">
+        <p class="aias-sub">En las actividades que más cuentan para la nota —exámenes, trabajos finales, proyectos o trabajos grupales— conviene garantizar que el profesor puede comprobar la autoría, la comprensión, el proceso y el aprendizaje real.</p>
+
+        <p class="note" style="margin-bottom:22px;">No basta con valorar solo el producto final. <strong>Si una tarea puede realizarse casi por completo con IA, debería ajustarse.</strong></p>
+
+        <div class="grid cols-2">
+          <div class="card">
+            <div class="ico-wrap"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg></div>
+            <h3>En exámenes</h3>
+            <ul class="small">
+              <li>Prioriza pruebas presenciales cuando quieras evaluar conocimientos, comprensión o razonamiento propio.</li>
+              <li>Usa un formato manuscrito o equipos institucionales con navegación segura si es necesario.</li>
+              <li>Incluye preguntas vinculadas a lo trabajado en clase: casos, debates, ejemplos o explicaciones vistas en el aula.</li>
+              <li>Valora sustituir o complementar el examen escrito con una defensa oral breve.</li>
+              <li>Pide al alumno que analice una respuesta generada por IA, detecte errores, sesgos o carencias y proponga mejoras.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="ico-wrap"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3>En trabajos grupales o proyectos</h3>
+            <ul class="small">
+              <li>No esperes solo al resultado final: secuencia la evaluación en fases.</li>
+              <li>Pide evidencias del proceso: borradores, decisiones, avances, roles del grupo y revisiones.</li>
+              <li>Si se permite IA, solicita una declaración de uso, un diario breve de prompts o los hilos de interacciones relevantes con los chatbots.</li>
+              <li>Orienta los proyectos hacia problemas reales, locales o contextualizados, que exijan observación, criterio y aportación propia del alumno. La IA falla si le falta contexto solo experimentado en clase.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="aias-key" style="margin-top:18px;">
+          <div>
+            <h4>Idea clave</h4>
+            <p>Cuanto más peso tenga una actividad en la nota, más evidencias debería aportarse del proceso y de la huella humana del estudiante.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+  
+    </div>
+  </section>
+  <div class="container volver-bottom"><a class="back-link" href="#" data-enlace="volver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Acompañar a mis alumnos</a></div>
+</main>
+
+<script>
+/* ENLACES
+   Las páginas de Canvas se abren en la ventana completa (target="_top");
+   los enlaces externos, en una pestaña nueva. */
+const ENLACES = {
+  "volver": "https://ufv-es.instructure.com/courses/44179/pages/05-acompanar-a-los-alumnos"  // 05 Acompañar a mis alumnos
+};
+document.querySelectorAll('[data-enlace]').forEach(a => {
+  const url = ENLACES[a.dataset.enlace];
+  if (url) {
+    a.href = url;
+    a.target = /instructure\.com/.test(url) ? "_top" : "_blank";
+    a.rel = "noopener";
+    a.hidden = false;
+  } else {
+    a.addEventListener('click', e => e.preventDefault());
+  }
+});
+/* Acordeón: solo una acción abierta a la vez, para que la página no crezca más que el iframe */
+document.querySelectorAll('details.aias-fold').forEach(d => d.addEventListener('toggle', () => {
+  if (d.open) document.querySelectorAll('details.aias-fold').forEach(o => { if (o !== d) o.open = false; });
+}));
+</script>
+</body>
+</html>
