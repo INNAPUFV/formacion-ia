@@ -26,7 +26,7 @@ Publicación: GitHub Pages → `https://innapufv.github.io/formacion-ia/<carpeta
 | `comprender-ia/` | 01 Comprender la IA y utilizarla con criterio | pages/01-comprender-la-ia-y-utilizarla-con-criterio |
 | `herramientas-gemini/` | 02 Adopción de herramientas de Gemini | pages/02-adopcion-de-herramientas-de-gemini |
 | `experiencias-uso/` | 03 Explorar experiencias de uso UFV con Gemini (5 experiencias, datos en `const EXPERIENCIAS`; iframe 1250) | pages/06-explorar-experiencias-de-uso |
-| `evaluacion-ia/` | 04 Guía «La evaluación UFV en tiempos de IA» (archivo de la usuaria; 6-12-2026 sin menú superior ni sendero de 3 pasos con sus botones, porque los saltos internos no funcionan dentro de Canvas; iframe 8100) | pages/04-evaluacion-ufv-en-tiempos-de-ia |
+| `evaluacion-ia/` | 04 Guía «La evaluación UFV en tiempos de IA» (archivo de la usuaria; 6-12-2026 sin menú superior ni sendero de 3 pasos con sus botones, porque los saltos internos no funcionan dentro de Canvas; 10 delegados; iframe 8350) | pages/04-evaluacion-ufv-en-tiempos-de-ia |
 | `acompanar-alumnos/` | 05 Acompañar a mis alumnos | pages/05-acompanar-a-los-alumnos |
 | `ia-is-in-the-air/` | Ciclo de webinars (3 vídeos Kaltura en pestañas) | pages/ciclo-ia-is-in-the-air |
 | `ia-ola-o-tsunami/` | Conferencia Jon Hernández (YouTube) | pages/ia-ola-o-tsunami |
