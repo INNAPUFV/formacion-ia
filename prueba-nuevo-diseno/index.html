@@ -12,6 +12,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Playfair+Display:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/ufv.css?v=202610051045">
+<style>
+  /* Vídeos destacados bajo los ámbitos */
+  .videos{position:relative; overflow:hidden; background:linear-gradient(135deg,#001a33,#003865); color:#fff; padding-block:44px 48px}
+  .videos::after{content:""; position:absolute; top:-160px; right:-140px; width:420px; height:420px; border-radius:50%;
+    border:1px solid rgba(100,158,255,.24); box-shadow:0 0 0 56px rgba(100,158,255,.05),0 0 0 112px rgba(100,158,255,.035); pointer-events:none}
+  .videos .container{position:relative; z-index:1}
+  .videos .eyebrow{color:var(--ufv-sky)}
+  .videos h2{font-family:var(--font-title); font-weight:500; font-size:clamp(1.6rem,3vw,2.1rem); line-height:1.15; color:#fff; margin:0 0 6px}
+  .videos + .ayuda{padding-top:36px}
+  .videos .lead{color:var(--on-dark); margin:0 0 26px}
+  .vgrid{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+  .vcard{margin:0}
+  .vframe{position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#001a33; border:1px solid rgba(100,158,255,.28)}
+  .vframe iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+  .vsoon{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:var(--on-dark); font-size:.88rem}
+  .vsoon svg{width:50px; height:50px; padding:13px; border:1px solid rgba(255,255,255,.45); border-radius:50%; fill:var(--ufv-sky); background:rgba(255,255,255,.08)}
+  .vcap{display:flex; gap:12px; align-items:baseline; margin-top:12px}
+  .vcap b{font-family:var(--font-title); font-weight:600; font-size:1.3rem; line-height:1; color:#fff; padding-bottom:4px; border-bottom:3px solid var(--ufv-sky)}
+  .vcap span{font-family:var(--font-title); font-weight:500; font-size:1.08rem; line-height:1.3; color:#fff}
+  @media (max-width:620px){ .vgrid{grid-template-columns:1fr} }
+</style>
 </head>
 <body>
 <main>
@@ -69,6 +90,14 @@
       </div>
     </div>
   </section>
+  <section class="videos">
+    <div class="container">
+      <p class="eyebrow">En vídeo</p>
+      <h2>Para empezar</h2>
+      <p class="lead">Dos vídeos para conocer el espacio y dar los primeros pasos.</p>
+      <div class="vgrid" id="vgrid"></div>
+    </div>
+  </section>
   <section class="ayuda">
     <div class="container">
       <div class="contact">
@@ -80,6 +109,24 @@
   </section>
 </main>
 
+<script>
+/* VÍDEOS (Kaltura UFV)
+   Para cada vídeo: título, entry_id y widgetId del enlace de inserción de Kaltura.
+   Mientras el entry_id esté vacío, se muestra «Próximamente». */
+const VIDEOS = [
+  { titulo: "Vídeo 1", entry: "", widget: "" },
+  { titulo: "Vídeo 2", entry: "", widget: "" }
+];
+const KALTURA = (e,w) => "https://cdnapisec.kaltura.com/p/2615412/embedPlaykitJs/uiconf_id/54497012?iframeembed=true&entry_id=" + e +
+  "&config%5Bprovider%5D=" + encodeURIComponent(JSON.stringify({widgetId:w})) + "&config%5Bplayback%5D=%7B%22startTime%22%3A0%7D";
+document.getElementById('vgrid').innerHTML = VIDEOS.map((v,i) => `
+  <figure class="vcard">
+    <div class="vframe">${v.entry
+      ? `<iframe src="${KALTURA(v.entry,v.widget)}" title="${v.titulo}" allowfullscreen allow="autoplay *; fullscreen *; encrypted-media *" loading="lazy"></iframe>`
+      : `<div class="vsoon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Próximamente</div>`}</div>
+    <figcaption class="vcap"><b>0${i+1}</b><span>${v.titulo}</span></figcaption>
+  </figure>`).join('');
+</script>
 <script>
 /* ENLACES A CANVAS
    Pega aquí la URL de cada página de Canvas. Los enlaces se abren en la
