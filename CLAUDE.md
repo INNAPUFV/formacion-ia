@@ -41,7 +41,7 @@ Publicación: GitHub Pages → `https://innapufv.github.io/formacion-ia/<carpeta
 La página de Canvas «Formación para diseñar actividades y experiencias de aprendizaje» queda fuera del portal (sin tarjeta en ningún sitio). La arquitectura actual es la definitiva.
 
 ## Pruebas de rediseño (fuera del portal)
-- `prueba-nuevo-diseno/`: «Prueba nuevo diseño», copia de la portada (`index.html`) para ensayar el rediseño en el laboratorio de Canvas de la usuaria antes de llevarlo a la oficial. No se enlaza desde el portal. Cuando se apruebe, los cambios se pasan a `index.html`.
+- `prueba-nuevo-diseno/`: «Prueba nuevo diseño» (17-12-2026: hero con foto, tarjetas con imagen, banda del campus y franja «Gemini institucional» con 2 vídeos Kaltura en `const VIDEOS`: Gemini Notebook izq., Gemini dcha.; imágenes en `img/`, tomadas de la guía de evaluación y pendientes de sustituir; iframe 2720), portada (`index.html`) para ensayar el rediseño en el laboratorio de Canvas de la usuaria antes de llevarlo a la oficial. No se enlaza desde el portal. Cuando se apruebe, los cambios se pasan a `index.html`.
 
 ## Comunicaciones (fuera del portal)
 Carpeta `comunicaciones/`: piezas sueltas que no se enlazan desde el portal. **Duplicada en `INNAPUFV/laboratorio-canvas`** (repositorio de experimentación de Narrativa I): el anuncio de Gemini se publica en las dos direcciones; cualquier cambio se aplica en ambos repositorios. Cada comunicación en su subcarpeta con dos versiones:
