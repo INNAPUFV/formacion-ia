@@ -66,10 +66,14 @@
   .vcap b{flex:none; font-family:var(--font-title); font-weight:600; font-size:1.5rem; line-height:1; color:#fff; padding-bottom:6px; border-bottom:3px solid var(--ufv-sky)}
   .vcap span{font-family:var(--font-title); font-weight:500; font-size:1.25rem; line-height:1.25; color:#fff}
   .vcap small{display:block; margin-top:6px; font-family:var(--font-body); font-size:.9rem; line-height:1.5; color:var(--on-dark)}
-  .videos + .ayuda{padding-top:48px}
+  /* Banner de ayuda a todo el ancho, pegado a la franja de vídeos */
+  .ayuda{padding:0}
+  .ayuda .container{max-width:none; padding:0}
+  .ayuda .contact{border-radius:0; padding:56px 24px 60px; border-top:1px solid rgba(100,158,255,.25)}
 
   @media (max-width:760px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} .amb,.amb:nth-child(4){grid-column:span 1} .amb:nth-child(5){grid-column:span 2} }
   @media (max-width:620px){
+    .ayuda .contact{padding:40px 16px 44px}
     .hero.foto{padding-block:52px 56px}
     .grid{grid-template-columns:1fr} .amb,.amb:nth-child(4),.amb:nth-child(5){grid-column:auto}
     .vgrid{grid-template-columns:1fr} .imgband{height:160px}
