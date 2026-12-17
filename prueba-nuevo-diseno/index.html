@@ -27,7 +27,7 @@
   .ambitos .lead{max-width:none}
   .grid{grid-template-columns:repeat(6,minmax(0,1fr)); gap:20px}
   .amb{grid-column:span 2; padding:0; overflow:hidden; border:1px solid #d6e2f0; box-shadow:0 10px 28px rgba(0,56,101,.10)}
-  .amb:nth-child(4),.amb:nth-child(5){grid-column:span 3}
+  .amb:nth-child(1),.amb:nth-child(2){grid-column:span 3}
   .amb-img{position:relative; display:block; aspect-ratio:680/330; overflow:hidden; background:var(--ufv-secondary)}
   .amb-img img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease}
   .amb-img::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,26,51,0) 45%,rgba(0,26,51,.55))}
@@ -65,11 +65,11 @@
   .ayuda .container{max-width:none; padding:0}
   .ayuda .contact{border-radius:0; padding:56px 24px 60px; border-top:1px solid rgba(100,158,255,.25)}
 
-  @media (max-width:760px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} .amb,.amb:nth-child(4){grid-column:span 1} .amb:nth-child(5){grid-column:span 2} }
+  @media (max-width:760px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} .amb,.amb:nth-child(1),.amb:nth-child(2){grid-column:span 1} .amb:nth-child(5){grid-column:span 2} }
   @media (max-width:620px){
     .ayuda .contact{padding:40px 16px 44px}
     .hero.foto{padding-block:52px 56px}
-    .grid{grid-template-columns:1fr} .amb,.amb:nth-child(4),.amb:nth-child(5){grid-column:auto}
+    .grid{grid-template-columns:1fr} .amb,.amb:nth-child(1),.amb:nth-child(2),.amb:nth-child(5){grid-column:auto}
     .vgrid{grid-template-columns:1fr} .imgband{height:160px}
   }
   @media (prefers-reduced-motion:reduce){ .amb-img img{transition:none} .amb:hover .amb-img img{transform:none} }
