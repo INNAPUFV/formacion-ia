@@ -27,8 +27,8 @@
   .ambitos .lead{max-width:none}
   .grid{grid-template-columns:repeat(6,minmax(0,1fr)); gap:20px}
   .amb{grid-column:span 2; padding:0; overflow:hidden; border:1px solid #d6e2f0; box-shadow:0 10px 28px rgba(0,56,101,.10)}
-  /* Las 5 iguales: 3 arriba y 2 centradas debajo */
-  .amb:nth-child(4){grid-column:2 / span 2} .amb:nth-child(5){grid-column:4 / span 2}
+  /* 01 y 02 arriba en dos columnas; 03, 04 y 05 debajo en tres (también en anchos estrechos) */
+  .amb:nth-child(1),.amb:nth-child(2){grid-column:span 3}
   .amb-img{position:relative; display:block; aspect-ratio:680/330; overflow:hidden; background:var(--ufv-secondary)}
   .amb-img img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease}
   .amb-img::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,26,51,0) 45%,rgba(0,26,51,.55))}
@@ -67,7 +67,7 @@
   .ayuda .contact{border-radius:0; padding:56px 24px 60px; border-top:1px solid rgba(100,158,255,.25)}
 
   @media (max-width:760px){ .grid{gap:12px} .amb-body{padding:14px 14px 16px} .amb-head{gap:10px; margin-bottom:14px} .amb-num{font-size:1.5rem} .amb-link{padding:7px 12px; font-size:.8rem} }
-  @media (max-width:480px){ .grid{grid-template-columns:1fr} .amb,.amb:nth-child(4),.amb:nth-child(5){grid-column:auto} }
+  @media (max-width:480px){ .grid{grid-template-columns:1fr} .amb,.amb:nth-child(1),.amb:nth-child(2){grid-column:auto} }
   @media (max-width:620px){
     .ayuda .contact{padding:40px 16px 44px}
     .hero.foto{padding-block:52px 56px}
