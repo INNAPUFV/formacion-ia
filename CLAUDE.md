@@ -22,7 +22,7 @@ Publicación: GitHub Pages → `https://innapufv.github.io/formacion-ia/<carpeta
 | Carpeta | Página | Canvas |
 |---|---|---|
 | `portal/` | Entrada: Portal de IA y Competencias Digitales Docentes (2 tarjetas) | — |
-| `index.html` | Portada «Espacio de Formación Permanente en IA». Desde 18-12-2026, diseño nuevo traído de `prueba-nuevo-diseno/`: hero con foto, 5 ámbitos con imagen (01–02 en dos columnas, 03–05 en tres, sin botón), banda del campus, franja «Gemini institucional» con 2 vídeos Kaltura (`const VIDEOS`) y banner de ayuda a Teams a todo el ancho; imágenes en `assets/portada/` (tomadas de la guía de evaluación, pendientes de sustituir); iframe 2440 | pages/portal-ia |
+| `index.html` | Portada «Espacio de Formación Permanente en IA». Desde 18-12-2026, diseño nuevo traído de `prueba-nuevo-diseno/`: hero con foto, 5 ámbitos con imagen (01–02 en dos columnas, 03–05 en tres, sin botón), banda del campus, franja «Gemini institucional» con 2 vídeos Kaltura (`const VIDEOS`) y banner de ayuda a Teams a todo el ancho; subtítulo del hero a todo el ancho; imágenes en `assets/portada/` (tomadas de la guía de evaluación, pendientes de sustituir); iframe 2410 | pages/portal-ia |
 | `comprender-ia/` | 01 Comprender la IA y utilizarla con criterio | pages/01-comprender-la-ia-y-utilizarla-con-criterio |
 | `herramientas-gemini/` | 02 Adopción de herramientas de Gemini | pages/02-adopcion-de-herramientas-de-gemini |
 | `experiencias-uso/` | 03 Explorar experiencias de uso UFV con Gemini (5 experiencias, datos en `const EXPERIENCIAS`; iframe 1250) | pages/06-explorar-experiencias-de-uso |
