@@ -12,10 +12,74 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Playfair+Display:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/ufv.css?v=202610051045">
+<style>
+  /* ===== Prueba nuevo diseño: portada más visual (referencia: guía de evaluación) ===== */
+  /* HERO con fotografía */
+  .hero.foto{padding-block:84px 88px; background:var(--ufv-secondary)}
+  .hero.foto::before{background:linear-gradient(100deg,rgba(0,26,51,.95) 0%,rgba(0,26,51,.86) 42%,rgba(0,56,101,.55) 100%),url('assets/portada/hero-aula.jpg') center 35%/cover no-repeat}
+  .hero.foto::after{z-index:1; opacity:.9}
+  .hero.foto h1{font-size:clamp(2.2rem,5vw,3.4rem); max-width:18ch; margin-bottom:.4em}
+  .hero.foto p.sub{font-size:1.1rem; max-width:54ch}
+
+  /* ÁMBITOS: tarjetas con imagen, que suben sobre el hero */
+  .ambitos{padding-block:44px 56px; background:linear-gradient(#f4f8ff,#fff 260px)}
+  .ambitos .section-head{margin-bottom:30px; max-width:none}
+  .ambitos .lead{max-width:none}
+  .grid{grid-template-columns:repeat(6,minmax(0,1fr)); gap:20px}
+  .amb{grid-column:span 2; padding:0; overflow:hidden; border:1px solid #d6e2f0; box-shadow:0 10px 28px rgba(0,56,101,.10)}
+  /* 01 y 02 arriba en dos columnas; 03, 04 y 05 debajo en tres (también en anchos estrechos) */
+  .amb:nth-child(1),.amb:nth-child(2){grid-column:span 3}
+  .amb-img{position:relative; display:block; aspect-ratio:680/330; overflow:hidden; background:var(--ufv-secondary)}
+  .amb-img img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease}
+  .amb-img::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,26,51,0) 45%,rgba(0,26,51,.55))}
+  .amb:hover .amb-img img{transform:scale(1.06)}
+  .amb-body{display:flex; flex-direction:column; flex:1; padding:18px 22px 20px; border-top:4px solid var(--ufv-primary); transition:border-color .2s}
+  .amb:hover .amb-body{border-top-color:var(--ufv-sky)}
+  .amb-head{margin-bottom:0}
+  .amb-title{font-size:clamp(1rem,2.4vw,1.2rem)}
+  .amb-link{align-self:flex-start; padding:9px 16px; border-radius:999px; background:var(--ufv-primary); color:#fff; transition:background .2s}
+  .amb:hover .amb-link{background:var(--ufv-sky); color:#fff}
+
+  /* BANDA DE IMAGEN (campus UFV) */
+  .imgband{height:230px; background:url('assets/portada/banda-campus.jpg') center 62%/cover no-repeat}
+
+  /* VÍDEOS: Gemini institucional (versión clara: fondo gris azulado suave y tarjetas blancas) */
+  .videos{position:relative; background:#f2f5f9; padding-block:56px 60px}
+  .videos .container{position:relative; z-index:1}
+  .videos .eyebrow{color:var(--ufv-accent)}
+  .videos h2{font-family:var(--font-title); font-weight:400; font-size:clamp(1.8rem,3.6vw,2.4rem); line-height:1.12; color:var(--heading); margin:0 0 10px; max-width:24ch; text-wrap:balance}
+  .videos .lead{color:var(--muted); font-size:1.05rem; line-height:1.6; margin:0 0 32px; max-width:62ch}
+  .vgrid{display:grid; grid-template-columns:1fr 1fr; gap:28px}
+  .vframe{position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#e9eef5}
+  .vframe iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+  .vsoon{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:var(--muted); font-size:.9rem}
+  .vsoon svg{width:64px; height:64px; padding:18px; border-radius:50%; fill:#fff; background:var(--ufv-primary)}
+  .vtag{display:inline-block; margin:16px 0 8px; font-family:var(--font-slab); font-size:.74rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--ufv-accent)}
+  .vcap{display:flex; gap:14px; align-items:flex-start}
+  .vcap b{flex:none; font-family:var(--font-title); font-weight:600; font-size:1.5rem; line-height:1; color:var(--ufv-primary); padding-bottom:6px; border-bottom:3px solid var(--ufv-sky)}
+  .vcap span{font-family:var(--font-title); font-weight:500; font-size:1.25rem; line-height:1.25; color:var(--heading)}
+  .vcap small{display:block; margin-top:6px; font-family:var(--font-body); font-size:.9rem; line-height:1.5; color:var(--muted)}
+  .vcard{margin:0; padding:14px 14px 20px; border-radius:18px; background:#fff; border:1px solid #dde6f0; box-shadow:0 14px 36px rgba(0,56,101,.10)}
+  .vtag,.vcap{margin-left:6px; margin-right:6px}
+  /* Banner de ayuda a todo el ancho, pegado a la franja de vídeos */
+  .ayuda{padding:0}
+  .ayuda .container{max-width:none; padding:0}
+  .ayuda .contact{border-radius:0; padding:56px 24px 60px; border-top:1px solid rgba(100,158,255,.25)}
+
+  @media (max-width:760px){ .grid{gap:12px} .amb-body{padding:14px 14px 16px} .amb-head{gap:10px; margin-bottom:0} .amb-num{font-size:1.5rem} .amb-link{padding:7px 12px; font-size:.8rem} }
+  @media (max-width:480px){ .grid{grid-template-columns:1fr} .amb,.amb:nth-child(1),.amb:nth-child(2){grid-column:auto} }
+  @media (max-width:620px){
+    .ayuda .contact{padding:40px 16px 44px}
+    .hero.foto{padding-block:52px 56px}
+    .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .vgrid{grid-template-columns:1fr} .imgband{height:160px}
+  }
+  @media (prefers-reduced-motion:reduce){ .amb-img img{transition:none} .amb:hover .amb-img img{transform:none} }
+</style>
 </head>
 <body>
 <main>
-  <section class="hero">
+  <section class="hero foto">
     <div class="container">
       <p class="eyebrow">Formación docente · UFV</p>
       <h1>Espacio de Formación Permanente en IA para docentes</h1>
@@ -32,43 +96,65 @@
       </div>
       <div class="grid">
       <a class="amb" href="#" data-enlace="ambito-01" target="_top">
-        <span class="amb-head">
-          <span class="amb-num" aria-hidden="true">01</span>
-          <span class="amb-title">Comprender la IA y utilizarla con criterio</span>
+        <span class="amb-img"><img src="assets/portada/amb-01.jpg" alt="" loading="lazy"></span>
+        <span class="amb-body">
+          <span class="amb-head">
+            <span class="amb-num" aria-hidden="true">01</span>
+            <span class="amb-title">Comprender la IA y utilizarla con criterio</span>
+          </span>
         </span>
-        <span class="amb-link">Ver recursos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="amb" href="#" data-enlace="ambito-02" target="_top">
-        <span class="amb-head">
-          <span class="amb-num" aria-hidden="true">02</span>
-          <span class="amb-title">Adopción de herramientas de Gemini</span>
+        <span class="amb-img"><img src="assets/portada/amb-02.jpg" alt="" loading="lazy"></span>
+        <span class="amb-body">
+          <span class="amb-head">
+            <span class="amb-num" aria-hidden="true">02</span>
+            <span class="amb-title">Adopción de herramientas de Gemini</span>
+          </span>
         </span>
-        <span class="amb-link">Ver recursos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="amb" href="#" data-enlace="ambito-03" target="_top">
-        <span class="amb-head">
-          <span class="amb-num" aria-hidden="true">03</span>
-          <span class="amb-title">Explorar experiencias de uso UFV con Gemini</span>
+        <span class="amb-img"><img src="assets/portada/amb-03.jpg" alt="" loading="lazy"></span>
+        <span class="amb-body">
+          <span class="amb-head">
+            <span class="amb-num" aria-hidden="true">03</span>
+            <span class="amb-title">Explorar experiencias de uso UFV con Gemini</span>
+          </span>
         </span>
-        <span class="amb-link">Ver recursos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="amb" href="#" data-enlace="ambito-04" target="_top">
-        <span class="amb-head">
-          <span class="amb-num" aria-hidden="true">04</span>
-          <span class="amb-title">Evaluación UFV en tiempos de IA</span>
+        <span class="amb-img"><img src="assets/portada/amb-04.jpg" alt="" loading="lazy"></span>
+        <span class="amb-body">
+          <span class="amb-head">
+            <span class="amb-num" aria-hidden="true">04</span>
+            <span class="amb-title">Evaluación UFV en tiempos de IA</span>
+          </span>
         </span>
-        <span class="amb-link">Ver recursos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="amb" href="#" data-enlace="ambito-05" target="_top">
-        <span class="amb-head">
-          <span class="amb-num" aria-hidden="true">05</span>
-          <span class="amb-title">Acompañar a mis alumnos</span>
+        <span class="amb-img"><img src="assets/portada/amb-05.jpg" alt="" loading="lazy"></span>
+        <span class="amb-body">
+          <span class="amb-head">
+            <span class="amb-num" aria-hidden="true">05</span>
+            <span class="amb-title">Acompañar a mis alumnos</span>
+          </span>
         </span>
-        <span class="amb-link">Ver recursos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       </div>
     </div>
   </section>
+
+  <div class="imgband" role="img" aria-label="Campus de la Universidad Francisco de Vitoria"></div>
+
+  <section class="videos">
+    <div class="container">
+      <p class="eyebrow">Enseñar con IA en la UFV</p>
+      <h2>Gemini institucional en la UFV</h2>
+      <p class="lead">Conoce Gemini y Gemini Notebook y el entorno Google Workspace for Education con tu cuenta de la universidad.</p>
+      <div class="vgrid" id="vgrid"></div>
+    </div>
+  </section>
+
   <section class="ayuda">
     <div class="container">
       <div class="contact">
@@ -80,6 +166,25 @@
   </section>
 </main>
 
+<script>
+/* VÍDEOS (Kaltura UFV)
+   Para cada vídeo: etiqueta, título, descripción, entry_id y widgetId del enlace de inserción de Kaltura.
+   Mientras el entry_id esté vacío, se muestra «Próximamente». */
+const VIDEOS = [
+  { tag:"Tutorial", titulo:"Gemini Notebook a fondo para docentes", desc:"Todas las funciones, con una asignatura real.", entry:"1_mdlj0bsw", widget:"1_iiyas6p9" },
+  { tag:"Tutorial", titulo:"Gemini básico para docentes", desc:"Primeros pasos con tu cuenta UFV.", entry:"1_ygmhbu5z", widget:"1_b78ujfce" }
+];
+const KALTURA = (e,w) => "https://cdnapisec.kaltura.com/p/2615412/embedPlaykitJs/uiconf_id/54497012?iframeembed=true&entry_id=" + e +
+  "&config%5Bprovider%5D=" + encodeURIComponent(JSON.stringify({widgetId:w})) + "&config%5Bplayback%5D=%7B%22startTime%22%3A0%7D";
+document.getElementById('vgrid').innerHTML = VIDEOS.map((v,i) => `
+  <figure class="vcard">
+    <div class="vframe">${v.entry
+      ? `<iframe src="${KALTURA(v.entry,v.widget)}" title="${v.titulo}" allowfullscreen allow="autoplay *; fullscreen *; encrypted-media *" loading="lazy"></iframe>`
+      : `<div class="vsoon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Próximamente</div>`}</div>
+    <span class="vtag">${v.tag}</span>
+    <figcaption class="vcap"><b>0${i+1}</b><span>${v.titulo}<small>${v.desc}</small></span></figcaption>
+  </figure>`).join('');
+</script>
 <script>
 /* ENLACES A CANVAS
    Pega aquí la URL de cada página de Canvas. Los enlaces se abren en la
