@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- No indexar en buscadores -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Videoteca de IA · UFV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Playfair+Display:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ufv.css?v=202610051045">
+<style>
+  /* ===== Videoteca: organización tipo canal de vídeos, con identidad UFV ===== */
+  /* CABECERA DEL CANAL (hero azul noche con anillos) */
+  .hero.canal{padding-block:34px 30px}
+  .canal-row{display:flex; align-items:center; gap:22px}
+  .avatar{flex:none; width:92px; height:92px; border-radius:50%; background:#fff; display:grid; place-items:center; box-shadow:0 0 0 4px rgba(100,158,255,.35)}
+  .avatar img{width:70%; height:auto}
+  .canal h1{font-size:clamp(1.7rem,3.6vw,2.3rem); margin:0 0 4px; max-width:none}
+  .canal-meta{margin:0 0 8px; font-size:.9rem; color:var(--on-dark)}
+  .canal-meta b{color:#fff; font-weight:600}
+  .canal p.sub{font-size:.98rem; max-width:none}
+  .buscador{position:relative; margin-top:20px; max-width:520px}
+  .buscador input{width:100%; padding:11px 16px 11px 44px; border-radius:999px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.1); color:#fff; font:inherit; font-size:.95rem}
+  .buscador input::placeholder{color:var(--on-dark)}
+  .buscador input:focus{outline:2px solid var(--ufv-sky); background:rgba(255,255,255,.16)}
+  .buscador svg{position:absolute; left:15px; top:50%; width:18px; height:18px; transform:translateY(-50%); stroke:var(--on-dark); fill:none; stroke-width:2}
+
+  /* FILTROS (chips) */
+  .chips-bar{background:#fff; border-bottom:1px solid var(--line)}
+  .chips{display:flex; gap:8px; overflow-x:auto; padding-block:12px; scrollbar-width:none}
+  .chip{flex:none; padding:8px 16px; border-radius:999px; border:1px solid var(--line); background:#f2f5f9; color:var(--fg); font:600 .86rem var(--font-body); cursor:pointer; transition:background .15s,color .15s}
+  .chip:hover{background:#e6edf6}
+  .chip[aria-pressed="true"]{background:var(--ufv-primary); border-color:var(--ufv-primary); color:#fff}
+
+  /* REPRODUCTOR DESTACADO + «A CONTINUACIÓN» */
+  .destacado{padding-block:26px 8px}
+  .dest-grid{display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:24px; align-items:start}
+  .player{position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#001a33; box-shadow:0 16px 40px rgba(0,26,51,.18)}
+  .player iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+  .info{margin-top:16px}
+  .info .eyebrow{color:var(--ufv-accent); margin:0 0 6px; font-size:.78rem}
+  .info h2{font-family:var(--font-title); font-weight:500; font-size:clamp(1.3rem,2.6vw,1.65rem); line-height:1.2; color:var(--heading); margin:0 0 4px}
+  .info .autor{margin:0 0 12px; font-size:.9rem; color:var(--muted)}
+  .info .resumen{margin:0 0 14px; font-size:.97rem; line-height:1.6}
+  .aprende{margin:0 0 14px; padding:14px 18px; border-radius:12px; background:#f2f5f9}
+  .aprende h3,.pregunta h3{margin:0 0 6px; font-family:var(--font-slab); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ufv-primary)}
+  .aprende ul{margin:0; padding-left:18px; font-size:.93rem; line-height:1.55}
+  .pregunta{margin:0 0 14px; padding:14px 18px; border-radius:12px; border:1px dashed #b9cbe0}
+  .pregunta p{margin:0; font-size:.95rem; line-height:1.55; font-style:italic; color:var(--fg)}
+  .acciones{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+  .btn-visto{display:inline-flex; align-items:center; gap:8px; padding:9px 18px; border-radius:999px; border:1.5px solid var(--ufv-primary); background:#fff; color:var(--ufv-primary); font:600 .88rem var(--font-body); cursor:pointer}
+  .btn-visto svg{width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2.4}
+  .btn-visto[aria-pressed="true"]{background:var(--ufv-primary); color:#fff}
+
+  .sigue{border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+  .sigue-head{padding:14px 16px 12px; background:var(--ufv-secondary); color:#fff}
+  .sigue-head p{margin:0; font-family:var(--font-slab); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ufv-sky)}
+  .sigue-head h3{margin:3px 0 8px; font-family:var(--font-title); font-weight:500; font-size:1.1rem; line-height:1.25}
+  .barra{height:6px; border-radius:99px; background:rgba(255,255,255,.18); overflow:hidden}
+  .barra i{display:block; height:100%; width:0; background:var(--ufv-sky); transition:width .3s}
+  .barra-txt{margin-top:5px; font-size:.78rem; color:var(--on-dark)}
+  .sigue ol{list-style:none; margin:0; padding:6px}
+  .mini{display:grid; grid-template-columns:104px minmax(0,1fr); gap:10px; align-items:center; width:100%; padding:7px; border:0; border-radius:10px; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer}
+  .mini:hover{background:#f2f5f9}
+  .mini[aria-current="true"]{background:#e8f0fb}
+  .mini .n{position:absolute; top:4px; left:4px; z-index:1; min-width:20px; padding:1px 5px; border-radius:5px; background:rgba(0,26,51,.85); color:#fff; font:700 .72rem var(--font-body); text-align:center}
+  .mini[aria-current="true"] .n{background:var(--ufv-accent)}
+  .sigue .sep{padding:10px 8px 4px; font-family:var(--font-slab); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .mini .th{position:relative; aspect-ratio:16/9; border-radius:7px; overflow:hidden; background:#dfe7f1}
+  .mini .th img{width:100%; height:100%; object-fit:cover; display:block}
+  .mini .t{font-size:.86rem; font-weight:600; line-height:1.3; color:var(--heading)}
+  .mini .m{display:block; margin-top:2px; font-size:.76rem; font-weight:400; color:var(--muted)}
+
+  /* ESTANTERÍAS POR LISTA */
+  .estante{padding-block:26px 10px}
+  .est-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:6px 18px; margin-bottom:14px}
+  .est-head .eyebrow{color:var(--ufv-accent); margin:0 0 4px; font-size:.78rem}
+  .est-head h2{font-family:var(--font-title); font-weight:400; font-size:clamp(1.35rem,2.6vw,1.7rem); line-height:1.15; color:var(--heading); margin:0}
+  .est-head .desc{margin:4px 0 0; font-size:.93rem; color:var(--muted)}
+  .est-prog{font-size:.82rem; font-weight:600; color:var(--ufv-primary); white-space:nowrap}
+  .vgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:start}
+  .vgrid.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{display:flex; flex-direction:column; justify-content:flex-start; width:100%; padding:0; border:0; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer}
+  .card .th{position:relative; display:block; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#dfe7f1; box-shadow:0 6px 18px rgba(0,56,101,.10)}
+  .card .th img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s}
+  .card:hover .th img{transform:scale(1.05)}
+  .card .play{position:absolute; inset:0; display:grid; place-items:center; background:rgba(0,26,51,.0); transition:background .2s}
+  .card .play svg{width:46px; height:46px; padding:13px; border-radius:50%; fill:#fff; background:var(--ufv-accent); opacity:0; transform:scale(.85); transition:opacity .2s,transform .2s}
+  .card:hover .play{background:rgba(0,26,51,.25)} .card:hover .play svg{opacity:1; transform:scale(1)}
+  .badge{position:absolute; bottom:8px; right:8px; padding:2px 7px; border-radius:6px; background:rgba(0,26,51,.85); color:#fff; font-size:.74rem; font-weight:700}
+  .badge.visto{left:8px; right:auto; background:var(--ufv-primary); display:inline-flex; align-items:center; gap:4px}
+  .badge.visto svg{width:12px; height:12px; stroke:#fff; fill:none; stroke-width:3}
+  .badge.nivel{top:8px; bottom:auto; left:8px; right:auto; background:#fff; color:var(--ufv-primary)}
+  .card .tx{display:block; margin-top:10px}
+  .card .t{display:block; font-family:var(--font-title); font-weight:500; font-size:1.05rem; line-height:1.25; color:var(--heading)}
+  .card:hover .t{color:var(--ufv-primary); text-decoration:underline; text-decoration-color:var(--ufv-sky); text-underline-offset:3px}
+  .card .m{display:block; margin-top:4px; font-size:.82rem; color:var(--muted)}
+  .vacio{padding:30px 0 40px; text-align:center; color:var(--muted)}
+  .nota{padding-block:18px 34px; font-size:.82rem; color:var(--muted)}
+
+  @media (max-width:760px){
+    .dest-grid{grid-template-columns:1fr}
+    .vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:480px){
+    .canal-row{flex-direction:column; align-items:flex-start; gap:14px}
+    .avatar{width:72px; height:72px}
+    .vgrid{grid-template-columns:1fr}
+    .mini{grid-template-columns:92px minmax(0,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){ .card .th img,.card .play svg,.barra i{transition:none} }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero canal">
+    <div class="container">
+      <div class="canal-row">
+        <div class="avatar"><img src="../assets/logo-ufv.png" alt="Universidad Francisco de Vitoria"></div>
+        <div>
+          <p class="eyebrow">Formación docente · UFV</p>
+          <h1>Videoteca de IA</h1>
+          <p class="canal-meta" id="meta">Instituto de Innovación en el Aprendizaje</p>
+          <p class="sub">Tutoriales, webinars y experiencias para enseñar con IA en la UFV. Empieza por Gemini y Gemini Notebook y avanza a tu ritmo: marca lo que ya has visto y retoma donde lo dejaste.</p>
+        </div>
+      </div>
+      <label class="buscador">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Buscar en la videoteca" aria-label="Buscar en la videoteca">
+      </label>
+    </div>
+  </section>
+
+  <div class="chips-bar"><div class="container"><div class="chips" id="chips" role="group" aria-label="Filtrar por lista"></div></div></div>
+
+  <section class="destacado">
+    <div class="container">
+      <div class="dest-grid">
+        <div>
+          <div class="player" id="player"></div>
+          <div class="info" id="info"></div>
+        </div>
+        <aside class="sigue" aria-label="A continuación">
+          <div class="sigue-head">
+            <p>A continuación</p>
+            <h3 id="sigue-titulo"></h3>
+            <div class="barra"><i id="sigue-barra"></i></div>
+            <div class="barra-txt" id="sigue-txt"></div>
+          </div>
+          <ol id="sigue-lista"></ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div id="estantes"></div>
+  <div class="container"><p class="vacio" id="vacio" hidden>No hay vídeos que coincidan con la búsqueda.</p></div>
+  <div class="container nota"><p>Los vídeos marcados como vistos se guardan solo en este navegador.</p></div>
+</main>
+
+<script>
+/* =====================================================================
+   LISTAS (en el orden en que se muestran). «ruta: true» = itinerario
+   recomendado para empezar.
+   ===================================================================== */
+const LISTAS = [
+  { id:"gemini", titulo:"Gemini institucional", antetitulo:"Empieza aquí", ruta:true,
+    descripcion:"Primeros pasos con Gemini y uso a fondo de Gemini Notebook con tu cuenta de la UFV." },
+  { id:"webinars", titulo:"Ciclo «IA is in the AIr»", antetitulo:"Webinars",
+    descripcion:"Expertos invitados por el Instituto de Innovación en el Aprendizaje sobre IA, enseñanza, aprendizaje y evaluación." },
+  { id:"experiencias", titulo:"Experiencias UFV", antetitulo:"Proyectos",
+    descripcion:"Iniciativas de la UFV para formar a los alumnos en IA." }
+];
+
+/* =====================================================================
+   VÍDEOS (Kaltura UFV). Para añadir uno, copia un bloque y cambia:
+   lista, titulo, autor, resumen, aprenderas, pregunta, entry y widget
+   (los dos últimos salen del código de inserción de Kaltura).
+   duracion y nivel son opcionales (p. ej. "12:40", "Iniciación").
+   ===================================================================== */
+const VIDEOS = [
+  { lista:"gemini", titulo:"Gemini básico para docentes", autor:"Primeros pasos con tu cuenta UFV", nivel:"Iniciación", duracion:"",
+    entry:"1_ygmhbu5z", widget:"1_b78ujfce",
+    resumen:"Tutorial para empezar a usar Gemini con tu cuenta institucional de la UFV.",
+    aprenderas:["Entrar en Gemini con tu cuenta de la UFV.","Dar los primeros pasos con el asistente en tu trabajo docente."],
+    pregunta:"¿Qué tarea de preparación de clase te gustaría probar primero con Gemini?" },
+  { lista:"gemini", titulo:"Gemini Notebook a fondo para docentes", autor:"Todas las funciones, con una asignatura real", nivel:"Intermedio", duracion:"",
+    entry:"1_mdlj0bsw", widget:"1_iiyas6p9",
+    resumen:"Recorrido por las funciones de Gemini Notebook aplicado a una asignatura real.",
+    aprenderas:["Trabajar con tus propias fuentes y materiales de la asignatura.","Conocer las funciones de Gemini Notebook con un caso real."],
+    pregunta:"¿Qué materiales de tu asignatura reunirías en un cuaderno para tus alumnos?" },
+  { lista:"webinars", titulo:"Alumnos con IA: ¿superalumnos o supervillanos?", autor:"Pedro Pernías · Universidad de Alicante", nivel:"", duracion:"",
+    entry:"1_pvry4otv", widget:"1_y6fpn78d",
+    resumen:"Cómo está integrando la IA en docencia, creación de materiales y evaluación, con ejemplos reales.",
+    aprenderas:["Ejemplos de asistentes pedagógicos creados con IA.","Flujos para dar feedback personalizado a grupos numerosos.","Una mirada práctica, ética y humanista del uso de la IA."],
+    pregunta:"¿En qué parte de tu docencia te ayudaría más un asistente: materiales, feedback o evaluación?" },
+  { lista:"webinars", titulo:"IA en educación superior: ¿aliada o enemiga?", autor:"Santiago Bellomo · Universidad Austral", nivel:"", duracion:"",
+    entry:"1_pfidilsv", widget:"1_p2usnuq2",
+    resumen:"Qué significa enseñar y aprender cuando la IA explica, traduce, personaliza y produce contenido.",
+    aprenderas:["Por qué la IA no sustituye al docente, sino que le obliga a reinventarse.","Su impacto en la motivación y el pensamiento profundo de los alumnos.","Los retos para la evaluación y la integridad académica."],
+    pregunta:"¿Tus alumnos usan la IA como atajo o como impulso? ¿Cómo lo sabrías?" },
+  { lista:"webinars", titulo:"IA y educación: una relación con costuras", autor:"Carlos Magro · Asociación Educación Abierta", nivel:"", duracion:"",
+    entry:"1_hkl6drqn", widget:"1_i7db0qul",
+    resumen:"Mirar la IA en educación sin ingenuidad y sin miedo, como una tecnología cargada de valores y límites.",
+    aprenderas:["Las «costuras» del sistema educativo que la IA deja al descubierto.","Por qué el riesgo no es solo el plagio, sino perder esfuerzo y pensamiento profundo.","Integrar la IA con responsabilidad y criterio pedagógico."],
+    pregunta:"¿Qué «costura» de tu asignatura ha dejado al descubierto la IA?" },
+  { lista:"experiencias", titulo:"La Red SubterranIA", autor:"Curso gamificado para alumnos de la UFV", nivel:"", duracion:"",
+    entry:"1_jyslb2fg", widget:"1_muw7oc3d",
+    resumen:"Una experiencia gamificada con la que más de 7.300 estudiantes aprendieron a usar la IA con criterio.",
+    aprenderas:["Cómo se diseñó la formación en IA para los alumnos de la UFV.","Qué aprenden: fundamentos, herramientas y uso con sentido crítico."],
+    pregunta:"¿Qué esperas que traigan tus alumnos de esta formación cuando lleguen a tu clase?" }
+];
+
+/* ===================================================================== */
+const KALTURA = (e,w,auto) => "https://cdnapisec.kaltura.com/p/2615412/embedPlaykitJs/uiconf_id/54497012?iframeembed=true&entry_id=" + e +
+  "&config%5Bprovider%5D=" + encodeURIComponent(JSON.stringify({widgetId:w})) +
+  "&config%5Bplayback%5D=" + encodeURIComponent(JSON.stringify({startTime:0, autoplay:!!auto}));
+const MINI = e => "https://cdnapisec.kaltura.com/p/2615412/thumbnail/entry_id/" + e + "/width/640/height/360/type/1";
+const ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+VIDEOS.forEach((v,i) => v.i = i);
+const lista = id => LISTAS.find(l => l.id === id);
+const deLista = id => VIDEOS.filter(v => v.lista === id);
+
+/* Vistos (se guardan en este navegador) */
+const CLAVE = "ufv-videoteca-vistos";
+let vistos = new Set();
+try { vistos = new Set(JSON.parse(localStorage.getItem(CLAVE) || "[]")); } catch(e) {}
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify([...vistos])); } catch(e) {} };
+
+let actual = VIDEOS[0], filtro = "todo", texto = "";
+
+document.getElementById('meta').innerHTML =
+  `Instituto de Innovación en el Aprendizaje · <b>${VIDEOS.length} vídeos</b> · <b>${LISTAS.length} listas</b>`;
+
+/* Chips */
+const chips = document.getElementById('chips');
+chips.innerHTML = [{id:"todo", titulo:"Todo"}, ...LISTAS].map(l =>
+  `<button class="chip" type="button" data-f="${l.id}" aria-pressed="${l.id==='todo'}">${esc(l.titulo)}</button>`).join('');
+chips.addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  filtro = b.dataset.f;
+  chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  pintarEstantes();
+});
+document.getElementById('q').addEventListener('input', e => { texto = e.target.value.trim().toLowerCase(); pintarEstantes(); });
+
+/* Reproductor e información */
+function reproducir(v, auto, mover) {
+  actual = v;
+  document.getElementById('player').innerHTML =
+    `<iframe src="${KALTURA(v.entry, v.widget, auto)}" title="${esc(v.titulo)}" allowfullscreen allow="autoplay *; fullscreen *; encrypted-media *"></iframe>`;
+  const l = lista(v.lista);
+  document.getElementById('info').innerHTML = `
+    <p class="eyebrow">${esc(l.titulo)}${v.nivel ? " · " + esc(v.nivel) : ""}</p>
+    <h2>${esc(v.titulo)}</h2>
+    <p class="autor">${esc(v.autor)}${v.duracion ? " · " + esc(v.duracion) : ""}</p>
+    <p class="resumen">${esc(v.resumen)}</p>
+    ${v.aprenderas && v.aprenderas.length ? `<div class="aprende"><h3>Qué aprenderás</h3><ul>${v.aprenderas.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ""}
+    ${v.pregunta ? `<div class="pregunta"><h3>Para pensar en tu asignatura</h3><p>${esc(v.pregunta)}</p></div>` : ""}
+    <div class="acciones"><button class="btn-visto" type="button" id="btn-visto" aria-pressed="${vistos.has(v.entry)}">${ICON_CHECK}<span>${vistos.has(v.entry) ? "Visto" : "Marcar como visto"}</span></button></div>`;
+  document.getElementById('btn-visto').onclick = () => {
+    vistos.has(v.entry) ? vistos.delete(v.entry) : vistos.add(v.entry);
+    guardar(); reproducir(v, false, false); pintarEstantes();
+  };
+  pintarSigue();
+  if (mover) document.querySelector('.destacado').scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/* «A continuación»: la lista del vídeo actual, numerada, con progreso */
+function pintarSigue() {
+  const l = lista(actual.lista), vs = deLista(l.id), n = vs.filter(v => vistos.has(v.entry)).length;
+  document.getElementById('sigue-titulo').textContent = l.titulo;
+  document.getElementById('sigue-barra').style.width = (vs.length ? n / vs.length * 100 : 0) + "%";
+  document.getElementById('sigue-txt').textContent = `${n} de ${vs.length} vistos`;
+  const otros = VIDEOS.filter(v => v.lista !== l.id).slice(0, 3);
+  const item = (v, num) => `
+    <li><button class="mini" type="button" data-i="${v.i}" ${v === actual ? 'aria-current="true"' : ''}>
+      <span class="th">${num ? `<span class="n">${v === actual ? "▶" : num}</span>` : ""}<img src="${MINI(v.entry)}" alt="" loading="lazy">${vistos.has(v.entry) ? `<span class="badge visto">${ICON_CHECK}</span>` : ""}</span>
+      <span class="t">${esc(v.titulo)}<span class="m">${num ? esc(v.autor) : esc(lista(v.lista).titulo)}</span></span>
+    </button></li>`;
+  document.getElementById('sigue-lista').innerHTML = vs.map((v, k) => item(v, k + 1)).join('') +
+    (otros.length ? `<li class="sep">Más vídeos</li>` + otros.map(v => item(v, 0)).join('') : "");
+}
+document.getElementById('sigue-lista').addEventListener('click', e => {
+  const b = e.target.closest('.mini'); if (b) reproducir(VIDEOS[b.dataset.i], true, false);
+});
+
+/* Estanterías por lista, con filtro y búsqueda */
+function pintarEstantes() {
+  let total = 0;
+  document.getElementById('estantes').innerHTML = LISTAS.filter(l => filtro === "todo" || filtro === l.id).map(l => {
+    const vs = deLista(l.id).filter(v => !texto || (v.titulo + " " + v.autor + " " + v.resumen).toLowerCase().includes(texto));
+    if (!vs.length) return "";
+    total += vs.length;
+    const n = deLista(l.id).filter(v => vistos.has(v.entry)).length;
+    return `<section class="estante"><div class="container">
+      <div class="est-head"><div>
+        <p class="eyebrow">${esc(l.antetitulo || "Lista")}</p>
+        <h2>${esc(l.titulo)}</h2>
+        <p class="desc">${esc(l.descripcion)}</p></div>
+        <span class="est-prog">${n} de ${deLista(l.id).length} vistos</span></div>
+      <div class="vgrid${l.ruta ? " dos" : ""}">${vs.map(v => `
+        <button class="card" type="button" data-i="${v.i}">
+          <span class="th"><img src="${MINI(v.entry)}" alt="" loading="lazy">
+            <span class="play">${ICON_PLAY}</span>
+            ${v.nivel ? `<span class="badge nivel">${esc(v.nivel)}</span>` : ""}
+            ${vistos.has(v.entry) ? `<span class="badge visto">${ICON_CHECK} Visto</span>` : ""}
+            ${v.duracion ? `<span class="badge">${esc(v.duracion)}</span>` : ""}</span>
+          <span class="tx"><span class="t">${esc(v.titulo)}</span><span class="m">${esc(v.autor)}</span></span>
+        </button>`).join('')}</div>
+    </div></section>`;
+  }).join('');
+  document.getElementById('vacio').hidden = total > 0;
+}
+document.getElementById('estantes').addEventListener('click', e => {
+  const b = e.target.closest('.card'); if (b) reproducir(VIDEOS[b.dataset.i], true, true);
+});
+
+reproducir(actual, false, false);
+pintarEstantes();
+</script>
+</body>
+</html>
