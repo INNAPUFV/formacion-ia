@@ -180,10 +180,11 @@ const LISTAS = [
     descripcion:"Primeros pasos con Gemini y uso a fondo de Gemini Notebook con tu cuenta de la UFV." },
   { id:"casos", titulo:"Casos de uso", antetitulo:"En el aula",
     descripcion:"Ejemplos concretos de cómo usar Gemini y Gemini Notebook en tu docencia: feedback, materiales, casos y pensamiento crítico." },
-  { id:"formaciones", titulo:"Formaciones y talleres", antetitulo:"Grabaciones",
-    descripcion:"Sesiones de formación y talleres prácticos del Instituto de Innovación en el Aprendizaje." },
-  { id:"webinars", titulo:"Ciclo «IA is in the AIr»", antetitulo:"Webinars",
-    descripcion:"Expertos invitados por el Instituto de Innovación en el Aprendizaje sobre IA, enseñanza, aprendizaje y evaluación." },
+  { id:"webinars", titulo:"Webinars", antetitulo:"Sesiones en línea",
+    descripcion:"Sesiones en línea con expertos. Incluye el ciclo «IA is in the AIr» del Instituto de Innovación en el Aprendizaje sobre IA, enseñanza, aprendizaje y evaluación." },
+  { id:"talleres", titulo:"Talleres", antetitulo:"Práctica guiada",
+    descripcion:"Grabaciones de talleres prácticos del Instituto de Innovación en el Aprendizaje: se aprende haciendo.",
+    proximamente:"Próximamente: aquí irán las grabaciones de los talleres." },
   { id:"experiencias", titulo:"Experiencias UFV", antetitulo:"Proyectos",
     descripcion:"Iniciativas de la UFV para formar a los alumnos en IA." }
 ];
@@ -222,17 +223,17 @@ const VIDEOS = [
     resumen:"", aprenderas:[], pregunta:"" },
   { lista:"casos", titulo:"Tutor socrático", autor:"Píldora formativa", nivel:"", duracion:"", yt:"WfC2tna6kA4",
     resumen:"", aprenderas:[], pregunta:"" },
-  { lista:"webinars", titulo:"Alumnos con IA: ¿superalumnos o supervillanos?", autor:"Pedro Pernías · Universidad de Alicante", nivel:"", duracion:"",
+  { lista:"webinars", titulo:"Alumnos con IA: ¿superalumnos o supervillanos?", autor:"Pedro Pernías · Universidad de Alicante · Ciclo «IA is in the AIr»", nivel:"", duracion:"",
     entry:"1_pvry4otv", widget:"1_y6fpn78d",
     resumen:"Cómo está integrando la IA en docencia, creación de materiales y evaluación, con ejemplos reales.",
     aprenderas:["Ejemplos de asistentes pedagógicos creados con IA.","Flujos para dar feedback personalizado a grupos numerosos.","Una mirada práctica, ética y humanista del uso de la IA."],
     pregunta:"¿En qué parte de tu docencia te ayudaría más un asistente: materiales, feedback o evaluación?" },
-  { lista:"webinars", titulo:"IA en educación superior: ¿aliada o enemiga?", autor:"Santiago Bellomo · Universidad Austral", nivel:"", duracion:"",
+  { lista:"webinars", titulo:"IA en educación superior: ¿aliada o enemiga?", autor:"Santiago Bellomo · Universidad Austral · Ciclo «IA is in the AIr»", nivel:"", duracion:"",
     entry:"1_pfidilsv", widget:"1_p2usnuq2",
     resumen:"Qué significa enseñar y aprender cuando la IA explica, traduce, personaliza y produce contenido.",
     aprenderas:["Por qué la IA no sustituye al docente, sino que le obliga a reinventarse.","Su impacto en la motivación y el pensamiento profundo de los alumnos.","Los retos para la evaluación y la integridad académica."],
     pregunta:"¿Tus alumnos usan la IA como atajo o como impulso? ¿Cómo lo sabrías?" },
-  { lista:"webinars", titulo:"IA y educación: una relación con costuras", autor:"Carlos Magro · Asociación Educación Abierta", nivel:"", duracion:"",
+  { lista:"webinars", titulo:"IA y educación: una relación con costuras", autor:"Carlos Magro · Asociación Educación Abierta · Ciclo «IA is in the AIr»", nivel:"", duracion:"",
     entry:"1_hkl6drqn", widget:"1_i7db0qul",
     resumen:"Mirar la IA en educación sin ingenuidad y sin miedo, como una tecnología cargada de valores y límites.",
     aprenderas:["Las «costuras» del sistema educativo que la IA deja al descubierto.","Por qué el riesgo no es solo el plagio, sino perder esfuerzo y pensamiento profundo.","Integrar la IA con responsabilidad y criterio pedagógico."],
@@ -332,7 +333,7 @@ function pintarEstantes() {
     if (!deLista(l.id).length && !texto) return `<section class="estante prox"><div class="container">
       <div class="est-head"><div><p class="eyebrow">${esc(l.antetitulo || "Lista")}</p><h2>${esc(l.titulo)}</h2>
         <p class="desc">${esc(l.descripcion)}</p></div></div>
-      <p class="soon">Próximamente: aquí irán las grabaciones de las formaciones y talleres.</p></div></section>`;
+      <p class="soon">${esc(l.proximamente || "Próximamente.")}</p></div></section>`;
     if (!vs.length) return "";
     total += vs.length;
     const n = deLista(l.id).filter(v => vistos.has(ID(v))).length;
