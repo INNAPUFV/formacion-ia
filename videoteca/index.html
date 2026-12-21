@@ -120,6 +120,25 @@
     .vgrid{grid-template-columns:1fr}
     .sigue ol{grid-template-columns:1fr}
   }
+
+  /* Ficha emergente: se abre a la altura del vídeo pulsado (en Canvas el iframe es fijo y no se puede subir la página) */
+  body{position:relative}
+  .modal{position:absolute; left:0; top:0; width:100%; z-index:100; display:none; background:rgba(0,26,51,.72)}
+  .modal.open{display:block}
+  .modal-box{position:absolute; left:50%; transform:translateX(-50%); width:min(820px, calc(100% - 32px)); border-radius:16px; background:#fff; box-shadow:0 30px 80px rgba(0,0,0,.3); overflow:hidden}
+  .modal-head{padding:20px 70px 16px 26px; background:var(--ufv-secondary); color:#fff}
+  .modal-head .eyebrow{margin:0 0 6px; font-size:.78rem; color:var(--ufv-sky)}
+  .modal-head h2{margin:0; font-family:var(--font-title); font-weight:500; font-size:1.45rem; line-height:1.2; color:#fff}
+  .modal-head .autor{margin:6px 0 0; color:var(--on-dark); font-size:.9rem}
+  .close-modal{position:absolute; top:12px; right:14px; width:38px; height:38px; border:1px solid rgba(255,255,255,.3); border-radius:50%; background:rgba(255,255,255,.08); color:#fff; font-size:1.2rem; line-height:1; cursor:pointer}
+  .close-modal:hover{background:rgba(255,255,255,.18)}
+  .modal-body{padding:20px 24px 22px}
+  .modal-body .player{box-shadow:none}
+  .modal-nav{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px solid var(--line)}
+  .modal-nav .pasos{display:flex; gap:18px}
+  .modal-nav .pasos button{font:inherit; font-size:.9rem; font-weight:600; color:var(--ufv-primary); background:none; border:0; padding:6px 0; cursor:pointer}
+  .modal-nav .pasos button:hover{color:var(--ufv-sky)}
+  .modal-nav .pasos button:disabled{visibility:hidden}
   @media (prefers-reduced-motion:reduce){ .card .th img,.card .play svg,.barra i{transition:none} }
 </style>
 </head>
@@ -169,6 +188,20 @@
   <div class="container"><p class="vacio" id="vacio" hidden>No hay vídeos que coincidan con la búsqueda.</p></div>
   <div class="container nota"><p>Los vídeos marcados como vistos se guardan solo en este navegador.</p></div>
 </main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="modal-box" id="modal-box">
+    <button class="close-modal" type="button" aria-label="Cerrar">×</button>
+    <div class="modal-head"><p class="eyebrow" id="m-lista"></p><h2 id="m-title"></h2><p class="autor" id="m-autor"></p></div>
+    <div class="modal-body">
+      <div class="player" id="m-player"></div>
+      <div class="modal-nav">
+        <button class="btn-visto" type="button" id="m-visto"></button>
+        <div class="pasos"><button type="button" id="m-prev">← Anterior</button><button type="button" id="m-next">Siguiente →</button></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
 /* =====================================================================
@@ -285,7 +318,7 @@ chips.addEventListener('click', e => {
 document.getElementById('q').addEventListener('input', e => { texto = e.target.value.trim().toLowerCase(); pintarEstantes(); });
 
 /* Reproductor e información */
-function reproducir(v, auto, mover) {
+function reproducir(v, auto) {
   actual = v;
   document.getElementById('player').innerHTML =
     `<iframe src="${SRC(v, auto)}" title="${esc(v.titulo)}" allowfullscreen allow="autoplay *; fullscreen *; encrypted-media *"></iframe>`;
@@ -303,7 +336,6 @@ function reproducir(v, auto, mover) {
     guardar(); reproducir(v, false, false); pintarEstantes();
   };
   pintarSigue();
-  if (mover) document.querySelector('.destacado').scrollIntoView({behavior:"smooth", block:"start"});
 }
 
 /* «A continuación»: la lista del vídeo actual, numerada, con progreso */
@@ -322,7 +354,10 @@ function pintarSigue() {
     (otros.length ? `<li class="sep">Más vídeos</li>` + otros.map(v => item(v, 0)).join('') : "");
 }
 document.getElementById('sigue-lista').addEventListener('click', e => {
-  const b = e.target.closest('.mini'); if (b) reproducir(VIDEOS[b.dataset.i], true, false);
+  const b = e.target.closest('.mini'); if (!b) return;
+  /* En pantalla ancha la lista está junto al reproductor; si está debajo, el vídeo se abre en ficha */
+  if (matchMedia('(max-width:940px)').matches) abrir(VIDEOS[b.dataset.i], b);
+  else reproducir(VIDEOS[b.dataset.i], true, false);
 });
 
 /* Estanterías por lista, con filtro y búsqueda */
@@ -357,8 +392,55 @@ function pintarEstantes() {
   document.getElementById('vacio').hidden = total > 0;
 }
 document.getElementById('estantes').addEventListener('click', e => {
-  const b = e.target.closest('.card'); if (b) reproducir(VIDEOS[b.dataset.i], true, true);
+  const b = e.target.closest('.card'); if (b) abrir(VIDEOS[b.dataset.i], b);
 });
+
+/* Ficha emergente a la altura del vídeo pulsado */
+const modal = document.getElementById('modal'), caja = document.getElementById('modal-box');
+let enFicha = null, origen = null;
+function mostrar(v) {
+  enFicha = v;
+  const l = lista(v.lista), vs = deLista(v.lista), k = vs.indexOf(v);
+  document.getElementById('m-lista').textContent = l.titulo + (v.nivel ? " · " + v.nivel : "");
+  document.getElementById('m-title').textContent = v.titulo;
+  document.getElementById('m-autor').textContent = v.autor + (v.duracion ? " · " + v.duracion : "");
+  document.getElementById('m-player').innerHTML =
+    `<iframe src="${SRC(v, true)}" title="${esc(v.titulo)}" allowfullscreen allow="autoplay *; fullscreen *; encrypted-media *"></iframe>`;
+  pintarVistoFicha();
+  document.getElementById('m-prev').disabled = k <= 0;
+  document.getElementById('m-next').disabled = k >= vs.length - 1;
+}
+function pintarVistoFicha() {
+  const b = document.getElementById('m-visto'), si = vistos.has(ID(enFicha));
+  b.setAttribute('aria-pressed', si);
+  b.innerHTML = ICON_CHECK + `<span>${si ? "Visto" : "Marcar como visto"}</span>`;
+}
+function abrir(v, desde) {
+  origen = desde;
+  mostrar(v);
+  const alto = document.documentElement.scrollHeight;
+  modal.style.height = alto + "px";
+  modal.classList.add('open');
+  const y = desde.getBoundingClientRect().top + window.scrollY;
+  caja.style.top = Math.max(16, Math.min(y - 40, alto - caja.offsetHeight - 16)) + "px";
+  modal.querySelector('.close-modal').focus({preventScroll:true});
+}
+function cerrar() {
+  modal.classList.remove('open');
+  document.getElementById('m-player').innerHTML = "";   /* detiene el vídeo */
+  if (origen && document.body.contains(origen)) origen.focus({preventScroll:true});
+}
+document.getElementById('m-visto').addEventListener('click', () => {
+  vistos.has(ID(enFicha)) ? vistos.delete(ID(enFicha)) : vistos.add(ID(enFicha));
+  guardar(); pintarVistoFicha(); pintarEstantes(); pintarSigue();
+  if (enFicha === actual) reproducir(actual, false, false);
+});
+const paso = d => { const vs = deLista(enFicha.lista); mostrar(vs[vs.indexOf(enFicha) + d]); };
+document.getElementById('m-prev').addEventListener('click', () => paso(-1));
+document.getElementById('m-next').addEventListener('click', () => paso(1));
+modal.querySelector('.close-modal').addEventListener('click', cerrar);
+modal.addEventListener('click', e => { if (e.target === modal) cerrar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) cerrar(); });
 
 reproducir(actual, false, false);
 pintarEstantes();
