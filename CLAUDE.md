@@ -17,6 +17,7 @@ Publicación: GitHub Pages → `https://innapufv.github.io/formacion-ia/<carpeta
 - Altura del iframe: medir la página a 820 px de ancho y redondear hacia arriba (+30 px). Dar siempre el iframe con `?v=N` cuando haya que forzar la recarga.
 - Antes de subir, previsualizar como artefacto (CSS en línea, vídeos sustituidos por un recuadro) cuando la usuaria lo pida.
 - Commits en español; la usuaria trabaja en Windows (recargar con Ctrl+F5).
+- Si la publicación de GitHub Pages se queda en cola (pestaña Actions, «pages build and deployment»), un nuevo push lanza otra y la atascada queda cancelada.
 
 ## Páginas
 | Carpeta | Página | Canvas |
