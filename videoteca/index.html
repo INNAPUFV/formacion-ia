@@ -134,6 +134,10 @@
   .close-modal:hover{background:rgba(255,255,255,.18)}
   .modal-body{padding:20px 24px 22px}
   .modal-body .player{box-shadow:none}
+  .m-casos:empty{display:none}
+  .m-casos{margin-top:16px}
+  .m-casos h3{margin:0 0 6px; font-family:var(--font-body); font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ufv-accent)}
+  .m-casos ul{margin:0; padding-left:20px; color:var(--text); font-size:.95rem; line-height:1.55}
   .modal-nav{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px solid var(--line)}
   .modal-nav .pasos{display:flex; gap:18px}
   .modal-nav .pasos button{font:inherit; font-size:.9rem; font-weight:600; color:var(--ufv-primary); background:none; border:0; padding:6px 0; cursor:pointer}
@@ -195,6 +199,7 @@
     <div class="modal-head"><p class="eyebrow" id="m-lista"></p><h2 id="m-title"></h2><p class="autor" id="m-autor"></p></div>
     <div class="modal-body">
       <div class="player" id="m-player"></div>
+      <div class="m-casos" id="m-casos"></div>
       <div class="modal-nav">
         <button class="btn-visto" type="button" id="m-visto"></button>
         <div class="pasos"><button type="button" id="m-prev">← Anterior</button><button type="button" id="m-next">Siguiente →</button></div>
@@ -211,8 +216,10 @@
 const LISTAS = [
   { id:"gemini", titulo:"Gemini institucional", antetitulo:"Empieza aquí", ruta:true,
     descripcion:"Primeros pasos con Gemini y uso a fondo de Gemini Notebook con tu cuenta de la UFV." },
-  { id:"casos", titulo:"Casos de uso", antetitulo:"En el aula",
-    descripcion:"Ejemplos concretos de cómo usar Gemini y Gemini Notebook en tu docencia: feedback, materiales, casos y pensamiento crítico." },
+  { id:"docente", titulo:"Casos de uso docente", antetitulo:"En el aula",
+    descripcion:"Gemini Notebook y Gemini aplicados a la docencia: materiales y lecciones para clase, adaptación por niveles, tutoría y preparación de las sesiones. Con Luis Alfonso (EdTrainer TV) y Xavier Mitjana." },
+  { id:"casos", titulo:"Casos de uso generales", antetitulo:"La herramienta",
+    descripcion:"Qué se puede hacer con Gemini Notebook (NotebookLM) y Gemini: consultar documentación, estudiar un tema, presentaciones, infografías o un «segundo cerebro digital»." },
   { id:"webinars", titulo:"Webinars", antetitulo:"Sesiones en línea",
     descripcion:"Sesiones en línea con expertos. Incluye el ciclo «IA is in the AIr» del Instituto de Innovación en el Aprendizaje sobre IA, enseñanza, aprendizaje y evaluación." },
   { id:"talleres", titulo:"Talleres", antetitulo:"Práctica guiada",
@@ -245,22 +252,32 @@ const VIDEOS = [
     resumen:"Tutorial para empezar a usar Gemini con tu cuenta institucional de la UFV.",
     aprenderas:["Entrar en Gemini con tu cuenta de la UFV.","Dar los primeros pasos con el asistente en tu trabajo docente."],
     pregunta:"¿Qué tarea de preparación de clase te gustaría probar primero con Gemini?" },
-  { lista:"casos", titulo:"Generación de vídeo para el aprendizaje con NotebookLM", autor:"Píldora formativa", nivel:"", duracion:"", yt:"xT7Zszd4cLs",
-    resumen:"", aprenderas:[], pregunta:"" },
-  { lista:"casos", titulo:"Feedback con Gemini", autor:"Píldora formativa", nivel:"", duracion:"", yt:"3h3ubVn_UhQ",
-    resumen:"", aprenderas:[], pregunta:"" },
-  { lista:"casos", titulo:"Análisis crítico de los documentos para tus alumnos: «El criticador»", autor:"Píldora formativa", nivel:"", duracion:"", yt:"1XtgpdX-Ajs",
-    resumen:"", aprenderas:[], pregunta:"" },
-  { lista:"casos", titulo:"Detective de aprendizajes críticos en tus alumnos", autor:"Píldora formativa", nivel:"", duracion:"", yt:"iLNnDlbOD_Y",
-    resumen:"", aprenderas:[], pregunta:"" },
-  { lista:"casos", titulo:"Creación de casos actuales", autor:"Píldora formativa", nivel:"", duracion:"", yt:"WCMq3ioHUSY",
-    resumen:"", aprenderas:[], pregunta:"" },
-  { lista:"casos", titulo:"Creación de un simulador interactivo para alumnos", autor:"Píldora formativa", nivel:"", duracion:"", yt:"3-X5si3VuU0",
-    resumen:"", aprenderas:[], pregunta:"" },
-  { lista:"casos", titulo:"Pensamiento crítico en la revisión de materiales creados con IA", autor:"Píldora formativa", nivel:"", duracion:"", yt:"0el1ihz1GJo",
-    resumen:"", aprenderas:[], pregunta:"" },
-  { lista:"casos", titulo:"Tutor socrático", autor:"Píldora formativa", nivel:"", duracion:"", yt:"WfC2tna6kA4",
-    resumen:"", aprenderas:[], pregunta:"" },
+  { lista:"docente", titulo:"Así ha cambiado NotebookLM: vídeos, estudio visual y cuadernos destacados", autor:"Luis Alfonso · EdTrainer TV", nivel:"", duracion:"", yt:"LX2QTvnLu0s",
+    resumen:"", aprenderas:["Convertir artículos académicos en vídeos para clase","Adaptar materiales por nivel, idioma o bloque","Usar cuadernos destacados como biblioteca"], pregunta:"" },
+  { lista:"docente", titulo:"NotebookLM + Gemini: 7 soluciones reales", autor:"Luis Alfonso · EdTrainer TV", nivel:"", duracion:"", yt:"iK-P0MwccEk",
+    resumen:"", aprenderas:["Pasar a limpio esquemas en papel","Plan antibulos y seguimiento para tutoría"], pregunta:"" },
+  { lista:"docente", titulo:"El riesgo de usar la IA con tu cuenta personal en educación", autor:"Luis Alfonso · EdTrainer TV", nivel:"", duracion:"", yt:"115Jq1yIf_4",
+    resumen:"", aprenderas:["Preparación docente en un entorno seguro"], pregunta:"" },
+  { lista:"docente", titulo:"Informes interactivos en Gemini Notebook", autor:"Luis Alfonso · EdTrainer TV", nivel:"", duracion:"", yt:"uNnxVErg71Y",
+    resumen:"", aprenderas:["Convertir fuentes en una lección navegable"], pregunta:"" },
+  { lista:"docente", titulo:"Convierte tus fuentes en una web interactiva para tu clase", autor:"Luis Alfonso · EdTrainer TV", nivel:"", duracion:"", yt:"maggnu-hloI",
+    resumen:"", aprenderas:["Juego web interactivo de ciberseguridad"], pregunta:"" },
+  { lista:"docente", titulo:"Gemini Notebook en Google Docs: materiales didácticos con IA", autor:"Luis Alfonso · EdTrainer TV", nivel:"", duracion:"", yt:"pbyEyGdfOHE",
+    resumen:"", aprenderas:["Crear una ficha didáctica desde Google Docs","Redactar informes con plantilla corporativa"], pregunta:"" },
+  { lista:"docente", titulo:"La gran mejora de NotebookLM que multiplica su utilidad", autor:"Xavier Mitjana", nivel:"", duracion:"", yt:"qE5zO_pSAZQ",
+    resumen:"", aprenderas:["Adaptar temas complejos para primaria","Crear material lectivo largo y a medida"], pregunta:"" },
+  { lista:"docente", titulo:"Presentaciones con NotebookLM: corregir y rediseñar", autor:"Xavier Mitjana", nivel:"", duracion:"", yt:"3OV7KyHbRBY",
+    resumen:"", aprenderas:["Corregir y rediseñar diapositivas para clase"], pregunta:"" },
+  { lista:"casos", titulo:"NotebookLM: tus documentos convertidos en conversaciones", autor:"Luis Alfonso · EdTrainer TV", nivel:"", duracion:"", yt:"4yGfJGLyMVg",
+    resumen:"", aprenderas:["Centralizar y consultar documentación extensa"], pregunta:"" },
+  { lista:"casos", titulo:"Domina cualquier tema a fondo con IA", autor:"Xavier Mitjana", nivel:"", duracion:"", yt:"O0WXsGLxM4A",
+    resumen:"", aprenderas:["Flujo en 5 pasos para estudiar un tema","Preparar oposiciones con simulacros nocturnos","Convertir audios de clase y apuntes en tarjetas","Contrastar leyes extensas frente a la prensa"], pregunta:"" },
+  { lista:"casos", titulo:"Novedades de NotebookLM: cómics e infografías", autor:"Xavier Mitjana", nivel:"", duracion:"", yt:"vW-akpl7JHM",
+    resumen:"", aprenderas:["Narrar hechos reales en formato cómic","Resumir datos o noticias en infografías"], pregunta:"" },
+  { lista:"casos", titulo:"Presentaciones en un clic con control total en NotebookLM", autor:"Xavier Mitjana", nivel:"", duracion:"", yt:"ERPdoR2q04U",
+    resumen:"", aprenderas:["Controlar diapositivas mediante tablas","Retocar diapositivas o infografías en Gemini"], pregunta:"" },
+  { lista:"casos", titulo:"Curso NotebookLM + Gemini: tu segundo cerebro digital", autor:"Xavier Mitjana", nivel:"", duracion:"", yt:"YqDNivrhBG0",
+    resumen:"", aprenderas:["Construir un «segundo cerebro digital»"], pregunta:"" },
   { lista:"webinars", titulo:"Alumnos con IA: ¿superalumnos o supervillanos?", autor:"Pedro Pernías · Universidad de Alicante · Ciclo «IA is in the AIr»", nivel:"", duracion:"",
     entry:"1_pvry4otv", widget:"1_y6fpn78d",
     resumen:"Cómo está integrando la IA en docencia, creación de materiales y evaluación, con ejemplos reales.",
@@ -333,7 +350,7 @@ function reproducir(v, auto) {
     <h2>${esc(v.titulo)}</h2>
     <p class="autor">${esc(v.autor)}${v.duracion ? " · " + esc(v.duracion) : ""}</p>
     ${v.resumen ? `<p class="resumen">${esc(v.resumen)}</p>` : ""}
-    ${v.aprenderas && v.aprenderas.length ? `<div class="aprende"><h3>Qué aprenderás</h3><ul>${v.aprenderas.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ""}
+    ${v.aprenderas && v.aprenderas.length ? `<div class="aprende"><h3>${v.lista === "casos" || v.lista === "docente" ? "Casos de uso que verás" : "Qué aprenderás"}</h3><ul>${v.aprenderas.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ""}
     ${v.pregunta ? `<div class="pregunta"><h3>Para pensar en tu asignatura</h3><p>${esc(v.pregunta)}</p></div>` : ""}
     <div class="acciones"><button class="btn-visto" type="button" id="btn-visto" aria-pressed="${vistos.has(ID(v))}">${ICON_CHECK}<span>${vistos.has(ID(v)) ? "Visto" : "Marcar como visto"}</span></button></div>`;
   document.getElementById('btn-visto').onclick = () => {
@@ -411,6 +428,8 @@ function mostrar(v) {
   document.getElementById('m-autor').textContent = v.autor + (v.duracion ? " · " + v.duracion : "");
   document.getElementById('m-player').innerHTML =
     `<iframe src="${SRC(v, true)}" title="${esc(v.titulo)}" allowfullscreen allow="autoplay *; fullscreen *; encrypted-media *"></iframe>`;
+  const ap = v.aprenderas || [];
+  document.getElementById('m-casos').innerHTML = ap.length ? `<h3>${v.lista === "casos" || v.lista === "docente" ? "Casos de uso que verás" : "Qué aprenderás"}</h3><ul>${ap.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : "";
   pintarVistoFicha();
   document.getElementById('m-prev').disabled = k <= 0;
   document.getElementById('m-next').disabled = k >= vs.length - 1;
