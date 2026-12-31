@@ -66,7 +66,8 @@
   .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
   .chip small{font-weight:400;opacity:.75;margin-left:4px}
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0;padding:0;list-style:none}
-  .cards > li{transition:opacity .25s}
+  .cards > li{display:flex;transition:opacity .25s}
+  .cards > li > *{flex:1}
   .cards > li.off{opacity:.28}
   .card{display:block;width:100%;text-align:left;padding:0;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);color:inherit;cursor:pointer;
     transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s,border-color .22s}
@@ -195,7 +196,20 @@ const VIDEOS = [
   { titulo:"Pídele pruebas", duracion:"50 s", tema:"comprobar", herramienta:"Gemini Notebook",
     entry:"", widget:"", miniatura:"img/pidele-pruebas.jpg",
     resumen:"Una respuesta puede sonar perfecta y ser falsa. Aprende a comprobar de dónde sale.",
-    reto:"Pregúntale algo que no habéis dado en clase y mira qué te contesta." }
+    reto:"Pregúntale algo que no habéis dado en clase y mira qué te contesta." },
+  /* --- De prueba: los tres tutoriales de Gemini del profesorado --- */
+  { titulo:"Gemini Notebook básico", duracion:"", tema:"estudiar", herramienta:"Gemini Notebook",
+    entry:"1_azsehb7g", widget:"1_0i6m9xqf", miniatura:"",
+    resumen:"Tu asignatura, en un cuaderno inteligente.",
+    reto:"Sube los apuntes de un tema y pídele un resumen de cinco líneas." },
+  { titulo:"Gemini básico", duracion:"", tema:"organizarme", herramienta:"Gemini",
+    entry:"1_qf12vsyw", widget:"1_e5pgfpqg", miniatura:"",
+    resumen:"Primeros pasos con tu cuenta UFV.",
+    reto:"Entra con tu cuenta UFV y pídele un plan de estudio para esta semana." },
+  { titulo:"Gemini Notebook a fondo", duracion:"", tema:"estudiar", herramienta:"Gemini Notebook",
+    entry:"1_buksg7kv", widget:"1_rpa9glcw", miniatura:"",
+    resumen:"Todas las funciones, con una asignatura real.",
+    reto:"Genera un cuestionario con tus fuentes y respóndelo sin mirar." }
 ];
 
 /* PRÓXIMAS PÍLDORAS · tarjetas «Pronto» para que la página no parezca vacía.
