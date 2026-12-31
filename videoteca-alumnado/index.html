@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- No indexar en buscadores (página en pruebas) -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Tu Gemini UFV en un minuto · Videoteca del alumnado · UFV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* =====================================================================
+     VIDEOTECA DEL ALUMNADO · identidad UFV en su versión más dinámica
+     Titulares: Roboto Slab en mayúsculas · Textos: Arimo
+     Paleta: #003865 UFV Blue · #001A33 Dark Blue · #649EFF Sky Blue
+             #FF5D74 Intense Pink · #C03656 Raspberry (solo detalles sobre blanco)
+     ===================================================================== */
+  :root{--blue:#003865;--dark:#001a33;--sky:#649eff;--pink:#ff5d74;--rasp:#c03656;--muted:#4a6580;--line:#e2e8f0;
+    --slab:"Roboto Slab",Georgia,serif;--body:"Arimo",Arial,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{position:relative;font-family:var(--body);color:var(--dark);background:#fff;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+  button{font:inherit}
+  :focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- Cabecera · fondo «Duda» ---------- */
+  .hero{position:relative;overflow:hidden;color:#fff;padding:34px 0 40px;
+    background:radial-gradient(60% 70% at 100% 100%,rgba(255,93,116,.55),transparent 70%),
+               radial-gradient(50% 60% at 0% 0%,rgba(100,158,255,.25),transparent 70%),
+               linear-gradient(160deg,#00142a 0%,#001a33 55%,#0a2650 100%)}
+  .kicker{font-family:var(--slab);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin:0 0 10px}
+  .hero h1{font-family:var(--slab);font-weight:800;text-transform:uppercase;font-size:clamp(38px,6vw,56px);line-height:.98;letter-spacing:-.01em;margin:0 0 12px;animation:entra .7s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1 em{font-style:normal;color:var(--pink)}
+  .hero .sub{font-size:18px;line-height:1.45;color:#cfe0f2;margin:0 0 26px;max-width:48ch}
+  @keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .feat{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:center}
+  .feat-info .tag{display:inline-block;font-family:var(--slab);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:var(--pink);color:var(--dark);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+  .feat-info h2{font-family:var(--slab);font-weight:800;text-transform:uppercase;font-size:34px;line-height:1;margin:0 0 10px}
+  .feat-info p{margin:0 0 18px;color:#cfe0f2;font-size:16px;line-height:1.5}
+  .reto{border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+  .reto b{display:block;font-family:var(--slab);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);margin-bottom:4px}
+  .reto span{font-size:16px;line-height:1.4}
+
+  /* ---------- Reproductor ---------- */
+  .player{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0a2650 center/cover no-repeat}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .player .poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;cursor:pointer}
+  .play{position:absolute;left:14px;bottom:14px;width:60px;height:60px;border-radius:50%;background:var(--pink);display:grid;place-items:center;transition:transform .2s}
+  .play svg{width:24px;height:24px;fill:var(--dark);margin-left:3px}
+  .poster:hover .play,.poster:focus-visible .play{transform:scale(1.08)}
+  .dur{position:absolute;right:12px;bottom:12px;background:var(--dark);color:#fff;font-family:var(--slab);font-weight:700;font-size:15px;padding:5px 10px;border-radius:999px}
+  .pronto-v{position:absolute;left:14px;bottom:14px;background:var(--dark);color:#fff;font-family:var(--slab);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+
+  /* ---------- Biblioteca · fondo «Blanco» ---------- */
+  .lib{padding:34px 0 38px;background:radial-gradient(40% 50% at 0% 0%,rgba(100,158,255,.12),transparent 70%),radial-gradient(40% 50% at 100% 100%,rgba(255,93,116,.10),transparent 70%),#fff}
+  .lib h2{font-family:var(--slab);font-weight:800;text-transform:uppercase;font-size:30px;line-height:1;color:var(--blue);margin:0 0 6px}
+  .lib .lead{margin:0 0 18px;color:var(--muted);font-size:16px}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px;padding:0;list-style:none}
+  .chip{font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;border:2px solid #d5e2f3;background:#fff;color:var(--blue);cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+  .chip:hover{border-color:var(--sky)}
+  .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .chip small{font-weight:400;opacity:.75;margin-left:4px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0;padding:0;list-style:none}
+  .cards > li{transition:opacity .25s}
+  .cards > li.off{opacity:.28}
+  .card{display:block;width:100%;text-align:left;padding:0;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);color:inherit;cursor:pointer;
+    transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s,border-color .22s}
+  .card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,56,101,.16);border-color:var(--sky)}
+  .thumb{position:relative;display:block;aspect-ratio:16/9;background:#0a2650 center/cover no-repeat}
+  .card .body{display:block;padding:14px 16px 16px}
+  .card .tema{display:block;font-family:var(--slab);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rasp)}
+  .card .tit{display:block;font-family:var(--slab);font-weight:800;text-transform:uppercase;font-size:21px;line-height:1.05;color:var(--blue);margin:6px 0 6px}
+  .card .res{display:block;font-size:14px;line-height:1.45;color:var(--muted)}
+  .visto{position:absolute;left:12px;top:12px;background:#fff;color:var(--blue);font-family:var(--slab);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+
+  /* Tarjetas «Pronto»: el comienzo con pocos vídeos */
+  .soon{display:block;border-radius:16px;overflow:hidden;border:2px dashed #c6d6ec;height:100%}
+  .soon .thumb{display:grid;place-items:center}
+  .soon .thumb span{font-family:var(--slab);font-weight:800;text-transform:uppercase;font-size:22px;line-height:1.05;color:#fff;text-align:center;padding:0 14px}
+  .soon .body{display:block;padding:14px 16px 16px}
+  .soon .pron{display:inline-block;font-family:var(--slab);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);background:#e6eefb;border-radius:999px;padding:4px 10px}
+  .soon .q{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+  .f-cielo{background:radial-gradient(70% 80% at 100% 100%,rgba(255,93,116,.55),transparent 70%),#8fb8ff}
+  .f-rosa{background:linear-gradient(110deg,#ff5d74 0%,#ff5d74 45%,#649eff 100%)}
+  .f-rosa span{color:var(--dark)!important}
+  .f-azul{background:radial-gradient(60% 70% at 0% 0%,rgba(100,158,255,.7),transparent 70%),radial-gradient(60% 70% at 100% 100%,rgba(255,93,116,.55),transparent 70%),#003865}
+
+  /* ---------- Cierre · fondo «Rosa» ---------- */
+  .end{padding:26px 0;background:linear-gradient(105deg,#ff5d74 0%,#ff5d74 55%,#649eff 100%);color:var(--dark)}
+  .end h2{font-family:var(--slab);font-weight:800;text-transform:uppercase;font-size:26px;line-height:1;margin:0}
+  .end p{margin:6px 0 0;font-size:15px}
+
+  /* ---------- Ficha emergente (se coloca a la altura de la tarjeta) ---------- */
+  .modal{position:absolute;left:0;top:0;width:100%;z-index:50;display:none;background:rgba(0,26,51,.72)}
+  .modal.open{display:block}
+  .modal-box{position:absolute;left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 24px));border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .modal-head{position:relative;padding:20px 70px 16px 24px;color:#fff;
+    background:radial-gradient(60% 80% at 100% 100%,rgba(255,93,116,.5),transparent 70%),linear-gradient(160deg,#00142a,#0a2650)}
+  .modal-head .tag{display:inline-block;font-family:var(--slab);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--pink);color:var(--dark);padding:4px 10px;border-radius:999px;margin-bottom:8px}
+  .modal-head h2{margin:0;font-family:var(--slab);font-weight:800;text-transform:uppercase;font-size:28px;line-height:1}
+  .cerrar{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+  .cerrar:hover{background:rgba(255,255,255,.2)}
+  .modal-body{padding:18px 20px 22px}
+  .modal-body .player{border-radius:12px}
+  .modal-body p.res{margin:14px 0 14px;font-size:16px;line-height:1.5}
+  .modal-body .reto{background:#fff0f2;border:1px solid #ffd0d7;color:var(--dark)}
+  .modal-body .reto b{color:var(--rasp)}
+  .marcar{margin-top:14px;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;border:2px solid #d5e2f3;background:#fff;color:var(--blue);cursor:pointer}
+  .marcar[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  @media (max-width:640px){
+    .wrap{padding:0 18px}
+    .hero{padding:26px 0 28px}
+    .hero .sub{font-size:16px;margin-bottom:18px}
+    .feat{grid-template-columns:1fr;gap:16px}
+    .feat-info h2{font-size:28px}
+    .lib h2{font-size:26px}
+    .cards{grid-template-columns:1fr}
+    .soon{display:grid;grid-template-columns:132px 1fr;align-items:center}
+    .soon .thumb{aspect-ratio:auto;height:100%;min-height:86px}
+    .soon .thumb span{font-size:14px}
+    .end h2{font-size:22px}
+    .modal-head h2{font-size:23px}
+  }
+  @media (min-width:641px) and (max-width:720px){ .cards{grid-template-columns:repeat(2,1fr)} }
+
+  /* Nada que maree: con «reducir movimiento», todo quieto */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .card:hover,.card:focus-visible{transform:none}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="wrap">
+      <p class="kicker">Videoteca · Alumnado UFV</p>
+      <h1>Tu Gemini UFV <em>en un minuto</em></h1>
+      <p class="sub">Vídeos cortos para estudiar mejor con IA. Lo ves, lo pruebas y listo.</p>
+      <div class="feat" id="feat"></div>
+    </div>
+  </header>
+
+  <section class="lib" aria-labelledby="lib-t">
+    <div class="wrap">
+      <h2 id="lib-t">¿Qué quieres hacer?</h2>
+      <p class="lead">Elige y te enseñamos cómo.</p>
+      <ul class="chips" id="chips" aria-label="Filtrar por lo que quieres hacer"></ul>
+      <p class="sr" id="estado" aria-live="polite"></p>
+      <ul class="cards" id="cards"></ul>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <h2>Hay más en camino</h2>
+      <p>¿Qué te gustaría aprender? Cuéntaselo a tu profesor.</p>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-tit">
+  <div class="modal-box" id="m-box">
+    <div class="modal-head">
+      <span class="tag" id="m-tag"></span>
+      <h2 id="m-tit"></h2>
+      <button class="cerrar" id="m-cerrar" aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="player" id="m-player"></div>
+      <p class="res" id="m-res"></p>
+      <div class="reto"><b>Pruébalo tú</b><span id="m-reto"></span></div>
+      <button class="marcar" id="m-visto" aria-pressed="false">Marcar como visto</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   VÍDEOS · el más nuevo, el primero (sale en la cabecera).
+   Para añadir uno, copia un bloque y cambia los datos.
+   - tema: comprobar · estudiar · organizarme · escribir
+   - entry y widget salen del código de inserción de Kaltura
+     (Compartir → Insertar). Vacíos = el vídeo sale como «Muy pronto».
+   - miniatura (opcional): imagen de la carpeta img/. Si se deja vacía
+     y hay entry, se usa la miniatura de Kaltura.
+   ===================================================================== */
+const VIDEOS = [
+  { titulo:"Pídele pruebas", duracion:"50 s", tema:"comprobar", herramienta:"Gemini Notebook",
+    entry:"", widget:"", miniatura:"img/pidele-pruebas.jpg",
+    resumen:"Una respuesta puede sonar perfecta y ser falsa. Aprende a comprobar de dónde sale.",
+    reto:"Pregúntale algo que no habéis dado en clase y mira qué te contesta." }
+];
+
+/* PRÓXIMAS PÍLDORAS · tarjetas «Pronto» para que la página no parezca vacía.
+   Bórralas según vayan llegando los vídeos de verdad.
+   fondo: cielo · rosa · azul */
+const PRONTO = [
+  { titulo:"Resume tus apuntes", tema:"estudiar", fondo:"cielo" },
+  { titulo:"Hazte un plan", tema:"organizarme", fondo:"rosa" }
+];
+
+const TEMAS = [
+  { id:"comprobar",   nombre:"Comprobar" },
+  { id:"estudiar",    nombre:"Estudiar" },
+  { id:"organizarme", nombre:"Organizarme" },
+  { id:"escribir",    nombre:"Escribir" }
+];
+
+/* --------------------------------------------------------------------- */
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nombreTema = id => (TEMAS.find(t => t.id === id) || {nombre:id}).nombre;
+const KALTURA = (e,w,auto) => "https://cdnapisec.kaltura.com/p/2615412/embedPlaykitJs/uiconf_id/54497012?iframeembed=true&entry_id=" + e +
+  "&config%5Bprovider%5D=" + encodeURIComponent(JSON.stringify({widgetId:w})) +
+  "&config%5Bplayback%5D=" + encodeURIComponent(JSON.stringify({startTime:0, autoplay:!!auto}));
+const miniatura = v => v.miniatura || (v.entry ? `https://cdnapisec.kaltura.com/p/2615412/thumbnail/entry_id/${v.entry}/width/960` : "");
+const clave = v => "vt-alum-visto:" + (v.entry || v.titulo);
+const visto = v => { try { return localStorage.getItem(clave(v)) === "1"; } catch(e) { return false; } };
+const setVisto = (v,on) => { try { on ? localStorage.setItem(clave(v),"1") : localStorage.removeItem(clave(v)); } catch(e) {} };
+
+function playerHTML(v, auto){
+  if (v.entry) return `<iframe src="${KALTURA(v.entry, v.widget, auto)}" title="${esc(v.titulo)}" allowfullscreen allow="autoplay *; fullscreen *; encrypted-media *"></iframe>`;
+  return `<span class="pronto-v">Muy pronto</span>${v.duracion ? `<span class="dur">${esc(v.duracion)}</span>` : ""}`;
+}
+
+/* Cabecera: el último vídeo, listo para verse */
+function pintaDestacado(){
+  const v = VIDEOS[0], feat = document.getElementById('feat');
+  if (!v) { feat.remove(); return; }
+  const img = miniatura(v);
+  feat.innerHTML = `
+    <div class="player" id="hero-player" style="${img ? `background-image:url('${img}')` : ""}">
+      ${v.entry
+        ? `<button class="poster" id="hero-play" aria-label="Ver «${esc(v.titulo)}»"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>${v.duracion ? `<span class="dur">${esc(v.duracion)}</span>` : ""}</button>`
+        : playerHTML(v)}
+    </div>
+    <div class="feat-info">
+      <span class="tag">Nuevo · ${esc(nombreTema(v.tema))}</span>
+      <h2>${esc(v.titulo)}</h2>
+      <p>${esc(v.resumen)}</p>
+      <div class="reto"><b>Pruébalo tú</b><span>${esc(v.reto)}</span></div>
+    </div>`;
+  const btn = document.getElementById('hero-play');
+  if (btn) btn.addEventListener('click', () => {
+    document.getElementById('hero-player').innerHTML = playerHTML(v, true);
+    setVisto(v, true); pintaTarjetas();
+  });
+}
+
+/* Filtros por lo que el alumno quiere hacer */
+let filtro = "todo";
+function pintaChips(){
+  const cuenta = id => VIDEOS.filter(v => v.tema === id).length;
+  const items = [{id:"todo", nombre:"Todo", n:VIDEOS.length}, ...TEMAS.map(t => ({...t, n:cuenta(t.id)}))];
+  document.getElementById('chips').innerHTML = items.map(t =>
+    `<li><button class="chip" data-f="${t.id}" aria-pressed="${t.id === filtro}">${esc(t.nombre)}${t.n ? ` <small>${t.n}</small>` : ""}</button></li>`).join('');
+  document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    filtro = b.dataset.f;
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.f === filtro));
+    aplicaFiltro();
+  }));
+}
+/* Las tarjetas que no encajan se atenúan (no desaparecen): la altura del iframe no cambia */
+function aplicaFiltro(){
+  let n = 0;
+  document.querySelectorAll('#cards > li').forEach(li => {
+    const ok = filtro === "todo" || li.dataset.tema === filtro;
+    li.classList.toggle('off', !ok);
+    const b = li.querySelector('button'); if (b) b.tabIndex = ok ? 0 : -1;
+    li.setAttribute('aria-hidden', ok ? 'false' : 'true');
+    if (ok && li.dataset.tipo === "video") n++;
+  });
+  document.getElementById('estado').textContent = filtro === "todo" ? "Mostrando todos los vídeos" :
+    (n ? `${n} vídeo${n > 1 ? "s" : ""} para ${nombreTema(filtro).toLowerCase()}` : `Aún no hay vídeos para ${nombreTema(filtro).toLowerCase()}`);
+}
+
+function pintaTarjetas(){
+  const vids = VIDEOS.map((v,i) => {
+    const img = miniatura(v);
+    return `<li data-tema="${esc(v.tema)}" data-tipo="video"><button class="card" data-i="${i}" aria-haspopup="dialog">
+      <span class="thumb" style="${img ? `background-image:url('${img}')` : ""}">${visto(v) ? `<span class="visto">Visto</span>` : ""}${v.duracion ? `<span class="dur">${esc(v.duracion)}</span>` : ""}</span>
+      <span class="body"><span class="tema">${esc(nombreTema(v.tema))}</span><span class="tit">${esc(v.titulo)}</span><span class="res">${esc(v.resumen)}</span></span>
+    </button></li>`;
+  });
+  const prox = PRONTO.map(p => `<li data-tema="${esc(p.tema)}" data-tipo="pronto"><div class="soon">
+      <span class="thumb f-${esc(p.fondo || "cielo")}"><span>${esc(p.titulo || "Próxima píldora")}</span></span>
+      <span class="body"><span class="pron">Pronto</span><span class="q">${esc(nombreTema(p.tema))} · Próxima píldora</span></span>
+    </div></li>`);
+  document.getElementById('cards').innerHTML = vids.concat(prox).join('');
+  document.querySelectorAll('.card').forEach(b => b.addEventListener('click', () => abrir(+b.dataset.i, b)));
+  aplicaFiltro();
+}
+
+/* Ficha emergente, colocada a la altura de la tarjeta pulsada
+   (dentro de Canvas la página no puede desplazarse sola) */
+const modal = document.getElementById('modal');
+let origen = null, actual = null;
+function abrir(i, boton){
+  const v = VIDEOS[i]; actual = v; origen = boton;
+  document.getElementById('m-tag').textContent = (v.duracion ? v.duracion + " · " : "") + nombreTema(v.tema);
+  document.getElementById('m-tit').textContent = v.titulo;
+  document.getElementById('m-res').textContent = v.resumen;
+  document.getElementById('m-reto').textContent = v.reto;
+  const mp = document.getElementById('m-player'); const img = miniatura(v);
+  mp.style.backgroundImage = img ? `url('${img}')` : "";
+  mp.innerHTML = playerHTML(v, true);
+  const mv = document.getElementById('m-visto'); mv.hidden = !v.entry; mv.setAttribute('aria-pressed', visto(v)); mv.textContent = visto(v) ? "Visto ✓" : "Marcar como visto";
+  if (v.entry) setVisto(v, true);
+  modal.style.height = document.documentElement.scrollHeight + "px";
+  modal.classList.add('open');
+  const box = document.getElementById('m-box');
+  const top = boton.getBoundingClientRect().top + window.scrollY - 40;
+  box.style.top = Math.max(12, Math.min(top, document.documentElement.scrollHeight - box.offsetHeight - 12)) + "px";
+  document.getElementById('m-cerrar').focus();
+}
+function cerrar(){
+  modal.classList.remove('open');
+  document.getElementById('m-player').innerHTML = "";   /* al cerrar se detiene el vídeo */
+  pintaTarjetas();
+  if (origen) { const b = document.querySelector(`.card[data-i="${origen.dataset.i}"]`); if (b) b.focus(); }
+}
+document.getElementById('m-cerrar').addEventListener('click', cerrar);
+modal.addEventListener('click', e => { if (e.target === modal) cerrar(); });
+document.addEventListener('keydown', e => { if (e.key === "Escape" && modal.classList.contains('open')) cerrar(); });
+document.getElementById('m-visto').addEventListener('click', e => {
+  const on = !visto(actual); setVisto(actual, on);
+  e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? "Visto ✓" : "Marcar como visto";
+});
+/* Foco atrapado dentro de la ficha mientras está abierta */
+modal.addEventListener('keydown', e => {
+  if (e.key !== "Tab") return;
+  const f = [...modal.querySelectorAll('button, iframe')]; const a = f[0], z = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+  else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+});
+
+pintaDestacado(); pintaChips(); pintaTarjetas();
+</script>
+</body>
+</html>
