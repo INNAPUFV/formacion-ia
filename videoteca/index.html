@@ -10,7 +10,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Videoteca de IA · UFV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Playfair+Display:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Playfair+Display:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/ufv.css?v=202610051045">
 <style>
   /* ===== Videoteca: organización tipo canal de vídeos, con identidad UFV ===== */
@@ -148,21 +148,39 @@
   .modal-nav .pasos button:hover{color:var(--ufv-sky)}
   .modal-nav .pasos button:disabled{visibility:hidden}
   @media (prefers-reduced-motion:reduce){ .card .th img,.card .play svg,.barra i{transition:none} }
+  /* Cabecera nueva (31-12-2026): composición de la videoteca del alumnado con la identidad institucional */
+  .hero.top{padding-block:34px 40px}
+  .top .eyebrow{color:var(--ufv-sky); margin:0 0 10px}
+  .top h1{font-family:var(--font-slab); font-weight:800; text-transform:uppercase; font-size:clamp(2.2rem,5.4vw,3.4rem); line-height:.98; letter-spacing:-.01em; margin:0 0 12px; max-width:none; color:#fff}
+  .top h1 em{font-style:normal; color:var(--ufv-sky)}
+  .top p.sub{font-size:1.05rem; line-height:1.5; color:var(--on-dark); max-width:52ch; margin:0 0 6px}
+  .top .canal-meta{margin:0 0 24px}
+  .feat{display:grid; grid-template-columns:1.55fr 1fr; gap:24px; align-items:center}
+  .feat .fplayer{position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#0a2650 center/cover no-repeat}
+  .feat .fplayer iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+  .feat .fposter{position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:transparent; cursor:pointer}
+  .feat .fplay{position:absolute; left:14px; bottom:14px; width:58px; height:58px; border-radius:50%; background:#fff; display:grid; place-items:center; transition:transform .2s}
+  .feat .fplay svg{width:22px; height:22px; fill:var(--ufv-primary); margin-left:3px}
+  .feat .fposter:hover .fplay,.feat .fposter:focus-visible .fplay{transform:scale(1.08)}
+  .feat .ftag{display:inline-block; font-family:var(--font-slab); font-weight:700; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; background:var(--ufv-sky); color:var(--ufv-secondary); padding:5px 12px; border-radius:999px; margin-bottom:12px}
+  .feat h2{font-family:var(--font-slab); font-weight:800; text-transform:uppercase; font-size:clamp(1.5rem,2.8vw,2rem); line-height:1.02; color:#fff; margin:0 0 10px}
+  .feat .fres{margin:0 0 16px; color:var(--on-dark); font-size:.98rem; line-height:1.5}
+  .feat .fpiensa{border-radius:12px; padding:14px 16px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18)}
+  .feat .fpiensa b{display:block; font-family:var(--font-slab); font-weight:700; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ufv-sky); margin-bottom:4px}
+  .feat .fpiensa span{display:block; font-size:.98rem; line-height:1.45; color:#fff}
+  @media (max-width:760px){ .feat{grid-template-columns:1fr; gap:16px} }
+  @media (prefers-reduced-motion:reduce){ .feat .fplay{transition:none} }
 </style>
 </head>
 <body>
 <main>
-  <section class="hero canal">
+  <section class="hero top">
     <div class="container">
-      <div class="canal-row">
-        <div class="avatar"><img src="../assets/logo-ufv.png" alt="Universidad Francisco de Vitoria"></div>
-        <div>
-          <p class="eyebrow">Formación docente · UFV</p>
-          <h1>Videoteca de IA</h1>
-          <p class="canal-meta" id="meta">Instituto de Innovación en el Aprendizaje</p>
-          <p class="sub">Tutoriales, webinars y experiencias para enseñar con IA en la UFV. Empieza por Gemini y Gemini Notebook y avanza a tu ritmo: marca lo que ya has visto y retoma donde lo dejaste.</p>
-        </div>
-      </div>
+      <p class="eyebrow">Formación docente · UFV</p>
+      <h1>Videoteca <em>de IA</em></h1>
+      <p class="sub">Tutoriales, webinars y experiencias para enseñar con IA en la UFV. Empieza por Gemini y Gemini Notebook y avanza a tu ritmo: marca lo que ya has visto y retoma donde lo dejaste.</p>
+      <p class="canal-meta" id="meta">Instituto de Innovación en el Aprendizaje</p>
+      <div class="feat" id="feat"></div>
     </div>
   </section>
 
@@ -323,7 +341,7 @@ let vistos = new Set();
 try { vistos = new Set(JSON.parse(localStorage.getItem(CLAVE) || "[]")); } catch(e) {}
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify([...vistos])); } catch(e) {} };
 
-let actual = VIDEOS[0], filtro = "todo", texto = "";
+let actual = VIDEOS[1] || VIDEOS[0], filtro = "todo", texto = "";
 
 document.getElementById('meta').innerHTML =
   `Instituto de Innovación en el Aprendizaje · <b>${VIDEOS.length} vídeos</b> · <b>${LISTAS.length} listas</b>`;
@@ -466,6 +484,25 @@ document.getElementById('m-next').addEventListener('click', () => paso(1));
 modal.querySelector('.close-modal').addEventListener('click', cerrar);
 modal.addEventListener('click', e => { if (e.target === modal) cerrar(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) cerrar(); });
+
+/* Cabecera: el primer vídeo, listo para verse */
+(function pintaCabecera(){
+  const v = VIDEOS[0], feat = document.getElementById('feat'); if (!v) { feat.remove(); return; }
+  const l = lista(v.lista);
+  feat.innerHTML = `
+    <div class="fplayer" id="fplayer" style="background-image:url('${MINI(v).replace('/width/640/height/360','/width/960/height/540')}')">
+      <button class="fposter" type="button" id="fposter" aria-label="Ver «${esc(v.titulo)}»"><span class="fplay" aria-hidden="true">${ICON_PLAY}</span></button>
+    </div>
+    <div>
+      <span class="ftag">Empieza aquí${v.nivel ? " · " + esc(v.nivel) : ""}</span>
+      <h2>${esc(v.titulo)}</h2>
+      <p class="fres">${esc(v.resumen || v.autor)}</p>
+      ${v.pregunta ? `<div class="fpiensa"><b>Para pensar en tu asignatura</b><span>${esc(v.pregunta)}</span></div>` : ""}
+    </div>`;
+  document.getElementById('fposter').addEventListener('click', () => {
+    document.getElementById('fplayer').innerHTML = `<iframe src="${SRC(v, true)}" title="${esc(v.titulo)}" allowfullscreen allow="autoplay *; fullscreen *; encrypted-media *"></iframe>`;
+  });
+})();
 
 reproducir(actual, false, false);
 pintarEstantes();
