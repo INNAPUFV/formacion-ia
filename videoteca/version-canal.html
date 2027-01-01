@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- No indexar en buscadores -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Videoteca de IA · versión canal (anterior) · UFV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Playfair+Display:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ufv.css?v=202610051045">
+<style>
+  /* ===== Videoteca: organización tipo canal de vídeos, con identidad UFV ===== */
+  /* CABECERA DEL CANAL (hero azul noche con anillos) */
+  .hero.canal{padding-block:34px 34px}
+  .canal-row{display:flex; align-items:center; gap:22px}
+  .avatar{flex:none; width:92px; height:92px; border-radius:50%; background:#fff; display:grid; place-items:center; box-shadow:0 0 0 4px rgba(100,158,255,.35)}
+  .avatar img{width:70%; height:auto}
+  .canal h1{font-size:clamp(1.7rem,3.6vw,2.3rem); margin:0 0 4px; max-width:none}
+  .canal-meta{margin:0 0 8px; font-size:.9rem; color:var(--on-dark)}
+  .canal-meta b{color:#fff; font-weight:600}
+  .canal p.sub{font-size:.98rem; max-width:50vw}
+  .chips-row{display:flex; align-items:center; gap:12px}
+  .buscador{position:relative; display:block; flex:none; width:190px}
+  .buscador input{width:100%; padding:9px 14px 9px 40px; border-radius:999px; border:1px solid var(--line); background:#f2f5f9; color:var(--fg); font:inherit; font-size:.9rem}
+  .buscador input::placeholder{color:var(--muted)}
+  .buscador input:focus{outline:2px solid var(--ufv-sky); background:#fff}
+  .buscador svg{position:absolute; left:14px; top:50%; width:17px; height:17px; transform:translateY(-50%); stroke:var(--muted); fill:none; stroke-width:2}
+
+  /* FILTROS (chips) */
+  .chips-bar{background:#fff; border-bottom:1px solid var(--line)}
+  .chips{flex:1; display:flex; flex-wrap:wrap; gap:6px; padding-block:12px}
+  .chip{flex:none; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:#f2f5f9; color:var(--fg); font:600 .82rem var(--font-body); cursor:pointer; transition:background .15s,color .15s}
+  .chip:hover{background:#e6edf6}
+  .chip[aria-pressed="true"]{background:var(--ufv-primary); border-color:var(--ufv-primary); color:#fff}
+
+  /* REPRODUCTOR DESTACADO + «A CONTINUACIÓN» */
+  .destacado{padding-block:26px 8px}
+  .dest-grid{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:26px; align-items:start}
+  .player{position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#001a33; box-shadow:0 16px 40px rgba(0,26,51,.18)}
+  .player iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+  .info{margin-top:16px}
+  .info .eyebrow{color:var(--ufv-accent); margin:0 0 6px; font-size:.78rem}
+  .info h2{font-family:var(--font-title); font-weight:500; font-size:clamp(1.3rem,2.6vw,1.65rem); line-height:1.2; color:var(--heading); margin:0 0 4px}
+  .info .autor{margin:0 0 12px; font-size:.9rem; color:var(--muted)}
+  .info .resumen{margin:0 0 14px; font-size:.97rem; line-height:1.6}
+  .aprende{margin:0 0 14px; padding:14px 18px; border-radius:12px; background:#f2f5f9}
+  .aprende h3,.pregunta h3{margin:0 0 6px; font-family:var(--font-slab); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ufv-primary)}
+  .aprende ul{margin:0; padding-left:18px; font-size:.93rem; line-height:1.55}
+  .pregunta{margin:0 0 14px; padding:14px 18px; border-radius:12px; border:1px dashed #b9cbe0}
+  .pregunta p{margin:0; font-size:.95rem; line-height:1.55; font-style:italic; color:var(--fg)}
+  .acciones{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+  .btn-visto{display:inline-flex; align-items:center; gap:8px; padding:9px 18px; border-radius:999px; border:1.5px solid var(--ufv-primary); background:#fff; color:var(--ufv-primary); font:600 .88rem var(--font-body); cursor:pointer}
+  .btn-visto svg{width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2.4}
+  .btn-visto[aria-pressed="true"]{background:var(--ufv-primary); color:#fff}
+
+  .sigue{border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+  .sigue-head{padding:14px 16px 12px; background:var(--ufv-secondary); color:#fff}
+  .sigue-head p{margin:0; font-family:var(--font-slab); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ufv-sky)}
+  .sigue-head h3{margin:3px 0 8px; font-family:var(--font-title); font-weight:500; font-size:1.25rem; line-height:1.25}
+  .barra{height:6px; border-radius:99px; background:rgba(255,255,255,.18); overflow:hidden}
+  .barra i{display:block; height:100%; width:0; background:var(--ufv-sky); transition:width .3s}
+  .barra-txt{margin-top:5px; font-size:.78rem; color:var(--on-dark)}
+  .sigue ol{list-style:none; margin:0; padding:6px}
+  .mini{display:grid; grid-template-columns:46% minmax(0,1fr); gap:12px; align-items:center; width:100%; padding:7px; border:0; border-radius:10px; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer}
+  .mini:hover{background:#f2f5f9}
+  .mini[aria-current="true"]{background:#e8f0fb}
+  .mini .n{position:absolute; top:4px; left:4px; z-index:1; min-width:20px; padding:1px 5px; border-radius:5px; background:rgba(0,26,51,.85); color:#fff; font:700 .8rem var(--font-body); text-align:center}
+  .mini[aria-current="true"] .n{background:var(--ufv-accent)}
+  .sigue .sep{padding:10px 8px 4px; font-family:var(--font-slab); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .mini .th{position:relative; aspect-ratio:16/9; border-radius:7px; overflow:hidden; background:#dfe7f1}
+  .mini .th img{width:100%; height:100%; object-fit:cover; display:block}
+  .mini .t{font-family:var(--font-title); font-size:1.05rem; font-weight:500; line-height:1.25; color:var(--heading)}
+  .mini .m{display:block; margin-top:4px; font-family:var(--font-body); font-size:.84rem; font-weight:400; line-height:1.35; color:var(--muted)}
+
+  /* ESTANTERÍAS POR LISTA */
+  .estante{padding-block:26px 10px}
+  .est-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:6px 18px; margin-bottom:14px}
+  .est-head .eyebrow{color:var(--ufv-accent); margin:0 0 4px; font-size:.78rem}
+  .est-head h2{font-family:var(--font-title); font-weight:400; font-size:clamp(1.35rem,2.6vw,1.7rem); line-height:1.15; color:var(--heading); margin:0}
+  .est-head .desc{margin:4px 0 0; font-size:.93rem; color:var(--muted)}
+  .est-prog{font-size:.82rem; font-weight:600; color:var(--ufv-primary); white-space:nowrap}
+  .vgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:start}
+  .vgrid.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{display:flex; flex-direction:column; justify-content:flex-start; width:100%; padding:0; border:0; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer}
+  .card .th{position:relative; display:block; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#dfe7f1; box-shadow:0 6px 18px rgba(0,56,101,.10)}
+  .card .th img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s}
+  .card:hover .th img{transform:scale(1.05)}
+  .card .play{position:absolute; inset:0; display:grid; place-items:center; background:rgba(0,26,51,.0); transition:background .2s}
+  .card .play svg{width:46px; height:46px; padding:13px; border-radius:50%; fill:#fff; background:var(--ufv-accent); opacity:0; transform:scale(.85); transition:opacity .2s,transform .2s}
+  .card:hover .play{background:rgba(0,26,51,.25)} .card:hover .play svg{opacity:1; transform:scale(1)}
+  .badge{position:absolute; bottom:8px; right:8px; padding:2px 7px; border-radius:6px; background:rgba(0,26,51,.85); color:#fff; font-size:.74rem; font-weight:700}
+  .badge.visto{left:8px; right:auto; background:var(--ufv-primary); display:inline-flex; align-items:center; gap:4px}
+  .badge.visto svg{width:12px; height:12px; stroke:#fff; fill:none; stroke-width:3}
+  .badge.nivel{top:8px; bottom:auto; left:8px; right:auto; background:#fff; color:var(--ufv-primary)}
+  .card .tx{display:block; margin-top:10px}
+  .card .t{display:block; font-family:var(--font-title); font-weight:500; font-size:1.18rem; line-height:1.25; color:var(--heading)}
+  .card:hover .t{color:var(--ufv-primary); text-decoration:underline; text-decoration-color:var(--ufv-sky); text-underline-offset:3px}
+  .card .m{display:block; margin-top:5px; font-size:.9rem; line-height:1.4; color:var(--muted)}
+  .estante.prox .soon{padding:22px 24px; border:1.5px dashed #b9cbe0; border-radius:14px; color:var(--muted); font-size:.98rem; background:#f8fafd}
+  .vacio{padding:30px 0 40px; text-align:center; color:var(--muted)}
+  .nota{padding-block:18px 34px; font-size:.82rem; color:var(--muted)}
+
+  /* Ancho de Canvas: el reproductor ocupa todo el ancho y «A continuación» pasa debajo, en tarjetas grandes */
+  @media (max-width:940px){
+    .dest-grid{grid-template-columns:1fr}
+    .sigue ol{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:10px}
+    .sigue .sep{grid-column:1 / -1}
+    .mini{grid-template-columns:1fr; align-items:start; gap:8px}
+  }
+  @media (max-width:760px){
+    .sigue ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:480px){
+    .canal-row{flex-direction:column; align-items:flex-start; gap:14px}
+    .chips-row{flex-direction:column; align-items:stretch; gap:0; padding-bottom:12px}
+    .canal p.sub{max-width:none}
+    .buscador{width:100%}
+    .avatar{width:72px; height:72px}
+    .vgrid{grid-template-columns:1fr}
+    .sigue ol{grid-template-columns:1fr}
+  }
+
+  /* Ficha emergente: se abre a la altura del vídeo pulsado (en Canvas el iframe es fijo y no se puede subir la página) */
+  body{position:relative}
+  .modal{position:absolute; left:0; top:0; width:100%; z-index:100; display:none; background:rgba(0,26,51,.72)}
+  .modal.open{display:block}
+  .modal-box{position:absolute; left:50%; transform:translateX(-50%); width:min(820px, calc(100% - 32px)); border-radius:16px; background:#fff; box-shadow:0 30px 80px rgba(0,0,0,.3); overflow:hidden}
+  .modal-head{padding:20px 70px 16px 26px; background:var(--ufv-secondary); color:#fff}
+  .modal-head .eyebrow{margin:0 0 6px; font-size:.78rem; color:var(--ufv-sky)}
+  .modal-head h2{margin:0; font-family:var(--font-title); font-weight:500; font-size:1.45rem; line-height:1.2; color:#fff}
+  .modal-head .autor{margin:6px 0 0; color:var(--on-dark); font-size:.9rem}
+  .close-modal{position:absolute; top:12px; right:14px; width:38px; height:38px; border:1px solid rgba(255,255,255,.3); border-radius:50%; background:rgba(255,255,255,.08); color:#fff; font-size:1.2rem; line-height:1; cursor:pointer}
+  .close-modal:hover{background:rgba(255,255,255,.18)}
+  .modal-body{padding:20px 24px 22px}
+  .modal-body .player{box-shadow:none}
+  .m-casos:empty{display:none}
+  .m-casos{margin-top:16px}
+  .m-casos h3{margin:0 0 6px; font-family:var(--font-body); font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ufv-accent)}
+  .m-casos ul{margin:0; padding-left:20px; color:var(--text); font-size:.95rem; line-height:1.55}
+  .modal-nav{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px solid var(--line)}
+  .modal-nav .pasos{display:flex; gap:18px}
+  .modal-nav .pasos button{font:inherit; font-size:.9rem; font-weight:600; color:var(--ufv-primary); background:none; border:0; padding:6px 0; cursor:pointer}
+  .modal-nav .pasos button:hover{color:var(--ufv-sky)}
+  .modal-nav .pasos button:disabled{visibility:hidden}
+  @media (prefers-reduced-motion:reduce){ .card .th img,.card .play svg,.barra i{transition:none} }
+  /* Cabecera nueva (31-12-2026): composición de la videoteca del alumnado con la identidad institucional */
+  .hero.top{padding-block:34px 40px}
+  .top .eyebrow{color:var(--ufv-sky); margin:0 0 10px}
+  .top h1{font-family:var(--font-slab); font-weight:800; text-transform:uppercase; font-size:clamp(2.2rem,5.4vw,3.4rem); line-height:.98; letter-spacing:-.01em; margin:0 0 12px; max-width:none; color:#fff}
+  .top h1 em{font-style:normal; color:var(--ufv-sky)}
+  .top p.sub{font-size:1.05rem; line-height:1.5; color:var(--on-dark); max-width:52ch; margin:0 0 6px}
+  .top .canal-meta{margin:0 0 24px}
+  .feat{display:grid; grid-template-columns:1.55fr 1fr; gap:24px; align-items:center}
+  .feat .fplayer{position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#0a2650 center/cover no-repeat}
+  .feat .fplayer iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+  .feat .fposter{position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:transparent; cursor:pointer}
+  .feat .fplay{position:absolute; left:14px; bottom:14px; width:58px; height:58px; border-radius:50%; background:#fff; display:grid; place-items:center; transition:transform .2s}
+  .feat .fplay svg{width:22px; height:22px; fill:var(--ufv-primary); margin-left:3px}
+  .feat .fposter:hover .fplay,.feat .fposter:focus-visible .fplay{transform:scale(1.08)}
+  .feat .ftag{display:inline-block; font-family:var(--font-slab); font-weight:700; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; background:var(--ufv-sky); color:var(--ufv-secondary); padding:5px 12px; border-radius:999px; margin-bottom:12px}
+  .feat h2{font-family:var(--font-slab); font-weight:800; text-transform:uppercase; font-size:clamp(1.5rem,2.8vw,2rem); line-height:1.02; color:#fff; margin:0 0 10px}
+  .feat .fres{margin:0 0 16px; color:var(--on-dark); font-size:.98rem; line-height:1.5}
+  .feat .fpiensa{border-radius:12px; padding:14px 16px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18)}
+  .feat .fpiensa b{display:block; font-family:var(--font-slab); font-weight:700; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ufv-sky); margin-bottom:4px}
+  .feat .fpiensa span{display:block; font-size:.98rem; line-height:1.45; color:#fff}
+  @media (max-width:760px){ .feat{grid-template-columns:1fr; gap:16px} }
+  @media (prefers-reduced-motion:reduce){ .feat .fplay{transition:none} }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero top">
+    <div class="container">
+      <p class="eyebrow">Formación docente · UFV</p>
+      <h1>Videoteca <em>de IA</em></h1>
+      <p class="sub">Tutoriales, webinars y experiencias para enseñar con IA en la UFV.</p>
+      <p class="canal-meta" id="meta">Instituto de Innovación en el Aprendizaje</p>
+      <div class="feat" id="feat"></div>
+    </div>
+  </section>
+
+  <div class="chips-bar"><div class="container chips-row"><div class="chips" id="chips" role="group" aria-label="Filtrar por lista"></div><label class="buscador"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="Buscar vídeos" aria-label="Buscar en la videoteca">
+      </label></div></div>
+
+  <section class="destacado">
+    <div class="container">
+      <div class="dest-grid">
+        <div>
+          <div class="player" id="player"></div>
+          <div class="info" id="info"></div>
+        </div>
+        <aside class="sigue" aria-label="A continuación">
+          <div class="sigue-head">
+            <p>A continuación</p>
+            <h3 id="sigue-titulo"></h3>
+            <div class="barra"><i id="sigue-barra"></i></div>
+            <div class="barra-txt" id="sigue-txt"></div>
+          </div>
+          <ol id="sigue-lista"></ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div id="estantes"></div>
+  <div class="container"><p class="vacio" id="vacio" hidden>No hay vídeos que coincidan con la búsqueda.</p></div>
+  <div class="container nota"><p>Los vídeos marcados como vistos se guardan solo en este navegador.</p></div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="modal-box" id="modal-box">
+    <button class="close-modal" type="button" aria-label="Cerrar">×</button>
+    <div class="modal-head"><p class="eyebrow" id="m-lista"></p><h2 id="m-title"></h2><p class="autor" id="m-autor"></p></div>
+    <div class="modal-body">
+      <div class="player" id="m-player"></div>
+      <div class="m-casos" id="m-casos"></div>
+      <div class="modal-nav">
+        <button class="btn-visto" type="button" id="m-visto"></button>
+        <div class="pasos"><button type="button" id="m-prev">← Anterior</button><button type="button" id="m-next">Siguiente →</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   LISTAS (en el orden en que se muestran). «ruta: true» = itinerario
+   recomendado para empezar.
+   ===================================================================== */
+const LISTAS = [
+  { id:"gemini", titulo:"Gemini en la UFV", antetitulo:"Empieza aquí", ruta:true,
+    descripcion:"Primeros pasos con Gemini y uso a fondo de Gemini Notebook con tu cuenta de la UFV." },
+  { id:"docente", titulo:"Casos de uso docente", antetitulo:"En el aula",
+    descripcion:"Gemini Notebook y Gemini aplicados a la docencia: materiales y lecciones para clase, adaptación por niveles, tutoría y preparación de las sesiones. Con Luis Alfonso (EdTrainer TV) y Xavier Mitjana." },
+  { id:"casos", titulo:"Casos de uso generales", antetitulo:"La herramienta",
+    descripcion:"Qué se puede hacer con Gemini Notebook (NotebookLM) y Gemini: consultar documentación, estudiar un tema, presentaciones, infografías o un «segundo cerebro digital»." },
+  { id:"webinars", titulo:"Webinars", antetitulo:"Sesiones en línea",
+    descripcion:"Sesiones en línea con expertos. Incluye el ciclo «IA is in the AIr» del Instituto de Innovación en el Aprendizaje sobre IA, enseñanza, aprendizaje y evaluación." },
+  { id:"talleres", titulo:"Talleres", antetitulo:"Práctica guiada",
+    descripcion:"Grabaciones de talleres prácticos del Instituto de Innovación en el Aprendizaje: se aprende haciendo.",
+    proximamente:"Próximamente: aquí irán las grabaciones de los talleres." },
+  { id:"experiencias", titulo:"Experiencias UFV", antetitulo:"Proyectos",
+    descripcion:"Iniciativas de la UFV para formar a los alumnos en IA." }
+];
+
+/* =====================================================================
+   VÍDEOS (Kaltura UFV). Para añadir uno, copia un bloque y cambia:
+   lista, titulo, autor, resumen, aprenderas, pregunta, entry y widget
+   (los dos últimos salen del código de inserción de Kaltura).
+   Para un vídeo de YouTube, en lugar de entry y widget pon yt:"ID".
+   duracion y nivel son opcionales (p. ej. "12:40", "Iniciación").
+   ===================================================================== */
+const VIDEOS = [
+  { lista:"gemini", titulo:"Gemini Notebook básico para docentes", autor:"Tu asignatura, en un cuaderno inteligente", nivel:"Iniciación", duracion:"",
+    entry:"1_azsehb7g", widget:"1_0i6m9xqf",
+    resumen:"Primeros pasos con Gemini Notebook: convierte los materiales de tu asignatura en un cuaderno inteligente.",
+    aprenderas:["Crear un cuaderno y añadir las fuentes de tu asignatura.","Hacer preguntas y obtener resúmenes a partir de tus propios materiales."],
+    pregunta:"¿Qué tema de tu asignatura convertirías primero en un cuaderno?" },
+  { lista:"gemini", titulo:"Gemini Notebook a fondo para docentes", autor:"Todas las funciones, con una asignatura real", nivel:"Intermedio", duracion:"",
+    entry:"1_buksg7kv", widget:"1_rpa9glcw",
+    resumen:"Recorrido por las funciones de Gemini Notebook aplicado a una asignatura real.",
+    aprenderas:["Trabajar con tus propias fuentes y materiales de la asignatura.","Conocer las funciones de Gemini Notebook con un caso real."],
+    pregunta:"¿Qué materiales de tu asignatura reunirías en un cuaderno para tus alumnos?" },
+  { lista:"gemini", titulo:"Gemini básico para docentes", autor:"Primeros pasos con tu cuenta UFV", nivel:"Iniciación", duracion:"",
+    entry:"1_qf12vsyw", widget:"1_e5pgfpqg",
+    resumen:"Tutorial para empezar a usar Gemini con tu cuenta institucional de la UFV.",
+    aprenderas:["Entrar en Gemini con tu cuenta de la UFV.","Dar los primeros pasos con el asistente en tu trabajo docente."],
+    pregunta:"¿Qué tarea de preparación de clase te gustaría probar primero con Gemini?" },
+  { lista:"docente", titulo:"Así ha cambiado NotebookLM: vídeos, estudio visual y cuadernos destacados", autor:"Luis Alfonso · EdTrainer TV", nivel:"", duracion:"", yt:"LX2QTvnLu0s",
+    resumen:"", aprenderas:["Convertir artículos académicos en vídeos para clase","Adaptar materiales por nivel, idioma o bloque","Usar cuadernos destacados como biblioteca"], pregunta:"" },
+  { lista:"docente", titulo:"NotebookLM + Gemini: 7 soluciones reales", autor:"Luis Alfonso · EdTrainer TV", nivel:"", duracion:"", yt:"iK-P0MwccEk",
+    resumen:"", aprenderas:["Pasar a limpio esquemas en papel","Plan antibulos y seguimiento para tutoría"], pregunta:"" },
+  { lista:"docente", titulo:"El riesgo de usar la IA con tu cuenta personal en educación", autor:"Luis Alfonso · EdTrainer TV", nivel:"", duracion:"", yt:"115Jq1yIf_4",
+    resumen:"", aprenderas:["Preparación docente en un entorno seguro"], pregunta:"" },
+  { lista:"docente", titulo:"Informes interactivos en Gemini Notebook", autor:"Luis Alfonso · EdTrainer TV", nivel:"", duracion:"", yt:"uNnxVErg71Y",
+    resumen:"", aprenderas:["Convertir fuentes en una lección navegable"], pregunta:"" },
+  { lista:"docente", titulo:"Convierte tus fuentes en una web interactiva para tu clase", autor:"Luis Alfonso · EdTrainer TV", nivel:"", duracion:"", yt:"maggnu-hloI",
+    resumen:"", aprenderas:["Juego web interactivo de ciberseguridad"], pregunta:"" },
+  { lista:"docente", titulo:"Gemini Notebook en Google Docs: materiales didácticos con IA", autor:"Luis Alfonso · EdTrainer TV", nivel:"", duracion:"", yt:"pbyEyGdfOHE",
+    resumen:"", aprenderas:["Crear una ficha didáctica desde Google Docs","Redactar informes con plantilla corporativa"], pregunta:"" },
+  { lista:"docente", titulo:"La gran mejora de NotebookLM que multiplica su utilidad", autor:"Xavier Mitjana", nivel:"", duracion:"", yt:"qE5zO_pSAZQ",
+    resumen:"", aprenderas:["Adaptar temas complejos para primaria","Crear material lectivo largo y a medida"], pregunta:"" },
+  { lista:"docente", titulo:"Presentaciones con NotebookLM: corregir y rediseñar", autor:"Xavier Mitjana", nivel:"", duracion:"", yt:"3OV7KyHbRBY",
+    resumen:"", aprenderas:["Corregir y rediseñar diapositivas para clase"], pregunta:"" },
+  { lista:"casos", titulo:"NotebookLM: tus documentos convertidos en conversaciones", autor:"Luis Alfonso · EdTrainer TV", nivel:"", duracion:"", yt:"4yGfJGLyMVg",
+    resumen:"", aprenderas:["Centralizar y consultar documentación extensa"], pregunta:"" },
+  { lista:"casos", titulo:"Domina cualquier tema a fondo con IA", autor:"Xavier Mitjana", nivel:"", duracion:"", yt:"O0WXsGLxM4A",
+    resumen:"", aprenderas:["Flujo en 5 pasos para estudiar un tema","Preparar oposiciones con simulacros nocturnos","Convertir audios de clase y apuntes en tarjetas","Contrastar leyes extensas frente a la prensa"], pregunta:"" },
+  { lista:"casos", titulo:"Novedades de NotebookLM: cómics e infografías", autor:"Xavier Mitjana", nivel:"", duracion:"", yt:"vW-akpl7JHM",
+    resumen:"", aprenderas:["Narrar hechos reales en formato cómic","Resumir datos o noticias en infografías"], pregunta:"" },
+  { lista:"casos", titulo:"Presentaciones en un clic con control total en NotebookLM", autor:"Xavier Mitjana", nivel:"", duracion:"", yt:"ERPdoR2q04U",
+    resumen:"", aprenderas:["Controlar diapositivas mediante tablas","Retocar diapositivas o infografías en Gemini"], pregunta:"" },
+  { lista:"casos", titulo:"Curso NotebookLM + Gemini: tu segundo cerebro digital", autor:"Xavier Mitjana", nivel:"", duracion:"", yt:"YqDNivrhBG0",
+    resumen:"", aprenderas:["Construir un «segundo cerebro digital»"], pregunta:"" },
+  { lista:"webinars", titulo:"Alumnos con IA: ¿superalumnos o supervillanos?", autor:"Pedro Pernías · Universidad de Alicante · Ciclo «IA is in the AIr»", nivel:"", duracion:"",
+    entry:"1_pvry4otv", widget:"1_y6fpn78d",
+    resumen:"Cómo está integrando la IA en docencia, creación de materiales y evaluación, con ejemplos reales.",
+    aprenderas:["Ejemplos de asistentes pedagógicos creados con IA.","Flujos para dar feedback personalizado a grupos numerosos.","Una mirada práctica, ética y humanista del uso de la IA."],
+    pregunta:"¿En qué parte de tu docencia te ayudaría más un asistente: materiales, feedback o evaluación?" },
+  { lista:"webinars", titulo:"IA en educación superior: ¿aliada o enemiga?", autor:"Santiago Bellomo · Universidad Austral · Ciclo «IA is in the AIr»", nivel:"", duracion:"",
+    entry:"1_pfidilsv", widget:"1_p2usnuq2",
+    resumen:"Qué significa enseñar y aprender cuando la IA explica, traduce, personaliza y produce contenido.",
+    aprenderas:["Por qué la IA no sustituye al docente, sino que le obliga a reinventarse.","Su impacto en la motivación y el pensamiento profundo de los alumnos.","Los retos para la evaluación y la integridad académica."],
+    pregunta:"¿Tus alumnos usan la IA como atajo o como impulso? ¿Cómo lo sabrías?" },
+  { lista:"webinars", titulo:"IA y educación: una relación con costuras", autor:"Carlos Magro · Asociación Educación Abierta · Ciclo «IA is in the AIr»", nivel:"", duracion:"",
+    entry:"1_hkl6drqn", widget:"1_i7db0qul",
+    resumen:"Mirar la IA en educación sin ingenuidad y sin miedo, como una tecnología cargada de valores y límites.",
+    aprenderas:["Las «costuras» del sistema educativo que la IA deja al descubierto.","Por qué el riesgo no es solo el plagio, sino perder esfuerzo y pensamiento profundo.","Integrar la IA con responsabilidad y criterio pedagógico."],
+    pregunta:"¿Qué «costura» de tu asignatura ha dejado al descubierto la IA?" },
+  { lista:"experiencias", titulo:"La Red SubterranIA", autor:"Curso gamificado para alumnos de la UFV", nivel:"", duracion:"",
+    entry:"1_jyslb2fg", widget:"1_muw7oc3d",
+    resumen:"Una experiencia gamificada con la que más de 7.300 estudiantes aprendieron a usar la IA con criterio.",
+    aprenderas:["Cómo se diseñó la formación en IA para los alumnos de la UFV.","Qué aprenden: fundamentos, herramientas y uso con sentido crítico."],
+    pregunta:"¿Qué esperas que traigan tus alumnos de esta formación cuando lleguen a tu clase?" }
+];
+
+/* ===================================================================== */
+const KALTURA = (e,w,auto) => "https://cdnapisec.kaltura.com/p/2615412/embedPlaykitJs/uiconf_id/54497012?iframeembed=true&entry_id=" + e +
+  "&config%5Bprovider%5D=" + encodeURIComponent(JSON.stringify({widgetId:w})) +
+  "&config%5Bplayback%5D=" + encodeURIComponent(JSON.stringify({startTime:0, autoplay:!!auto}));
+const MINI = v => v.yt ? "https://i.ytimg.com/vi/" + v.yt + "/hqdefault.jpg"
+  : "https://cdnapisec.kaltura.com/p/2615412/thumbnail/entry_id/" + v.entry + "/width/640/height/360/type/1";
+const SRC = (v,auto) => v.yt ? "https://www.youtube-nocookie.com/embed/" + v.yt + "?rel=0" + (auto ? "&autoplay=1" : "") : KALTURA(v.entry, v.widget, auto);
+const ID = v => v.yt || v.entry;
+const ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+VIDEOS.forEach((v,i) => v.i = i);
+const lista = id => LISTAS.find(l => l.id === id);
+const deLista = id => VIDEOS.filter(v => v.lista === id);
+
+/* Vistos (se guardan en este navegador) */
+const CLAVE = "ufv-videoteca-vistos";
+let vistos = new Set();
+try { vistos = new Set(JSON.parse(localStorage.getItem(CLAVE) || "[]")); } catch(e) {}
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify([...vistos])); } catch(e) {} };
+
+let actual = VIDEOS[1] || VIDEOS[0], filtro = "todo", texto = "";
+
+document.getElementById('meta').innerHTML =
+  `Instituto de Innovación en el Aprendizaje · <b>${VIDEOS.length} vídeos</b> · <b>${LISTAS.length} listas</b>`;
+
+/* Chips */
+const chips = document.getElementById('chips');
+chips.innerHTML = [{id:"todo", titulo:"Todo"}, ...LISTAS].map(l =>
+  `<button class="chip" type="button" data-f="${l.id}" aria-pressed="${l.id==='todo'}">${esc(l.titulo)}</button>`).join('');
+chips.addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  filtro = b.dataset.f;
+  chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  pintarEstantes();
+});
+document.getElementById('q').addEventListener('input', e => { texto = e.target.value.trim().toLowerCase(); pintarEstantes(); });
+
+/* Reproductor e información */
+function reproducir(v, auto) {
+  actual = v;
+  document.getElementById('player').innerHTML =
+    `<iframe src="${SRC(v, auto)}" title="${esc(v.titulo)}" allowfullscreen allow="autoplay *; fullscreen *; encrypted-media *"></iframe>`;
+  const l = lista(v.lista);
+  document.getElementById('info').innerHTML = `
+    <p class="eyebrow">${esc(l.titulo)}${v.nivel ? " · " + esc(v.nivel) : ""}</p>
+    <h2>${esc(v.titulo)}</h2>
+    <p class="autor">${esc(v.autor)}${v.duracion ? " · " + esc(v.duracion) : ""}</p>
+    ${v.resumen ? `<p class="resumen">${esc(v.resumen)}</p>` : ""}
+    ${v.aprenderas && v.aprenderas.length ? `<div class="aprende"><h3>${v.lista === "casos" || v.lista === "docente" ? "Casos de uso que verás" : "Qué aprenderás"}</h3><ul>${v.aprenderas.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ""}
+    ${v.pregunta ? `<div class="pregunta"><h3>Para pensar en tu asignatura</h3><p>${esc(v.pregunta)}</p></div>` : ""}
+    <div class="acciones"><button class="btn-visto" type="button" id="btn-visto" aria-pressed="${vistos.has(ID(v))}">${ICON_CHECK}<span>${vistos.has(ID(v)) ? "Visto" : "Marcar como visto"}</span></button></div>`;
+  document.getElementById('btn-visto').onclick = () => {
+    vistos.has(ID(v)) ? vistos.delete(ID(v)) : vistos.add(ID(v));
+    guardar(); reproducir(v, false, false); pintarEstantes();
+  };
+  pintarSigue();
+}
+
+/* «A continuación»: la lista del vídeo actual, numerada, con progreso */
+function pintarSigue() {
+  const l = lista(actual.lista), vs = deLista(l.id), n = vs.filter(v => vistos.has(ID(v))).length;
+  document.getElementById('sigue-titulo').textContent = l.titulo;
+  document.getElementById('sigue-barra').style.width = (vs.length ? n / vs.length * 100 : 0) + "%";
+  document.getElementById('sigue-txt').textContent = `${n} de ${vs.length} vistos`;
+  const otros = VIDEOS.filter(v => v.lista !== l.id).slice(0, 3);
+  const item = (v, num) => `
+    <li><button class="mini" type="button" data-i="${v.i}" ${v === actual ? 'aria-current="true"' : ''}>
+      <span class="th">${num ? `<span class="n">${v === actual ? "▶" : num}</span>` : ""}<img src="${MINI(v)}" alt="" loading="lazy">${vistos.has(ID(v)) ? `<span class="badge visto">${ICON_CHECK}</span>` : ""}</span>
+      <span class="t">${esc(v.titulo)}<span class="m">${num ? esc(v.autor) : esc(lista(v.lista).titulo)}</span></span>
+    </button></li>`;
+  document.getElementById('sigue-lista').innerHTML = vs.map((v, k) => item(v, k + 1)).join('') +
+    (otros.length ? `<li class="sep">Más vídeos</li>` + otros.map(v => item(v, 0)).join('') : "");
+}
+document.getElementById('sigue-lista').addEventListener('click', e => {
+  const b = e.target.closest('.mini'); if (!b) return;
+  /* En pantalla ancha la lista está junto al reproductor; si está debajo, el vídeo se abre en ficha */
+  if (matchMedia('(max-width:940px)').matches) abrir(VIDEOS[b.dataset.i], b);
+  else reproducir(VIDEOS[b.dataset.i], true, false);
+});
+
+/* Estanterías por lista, con filtro y búsqueda */
+function pintarEstantes() {
+  let total = 0;
+  document.getElementById('estantes').innerHTML = LISTAS.filter(l => filtro === "todo" || filtro === l.id).map(l => {
+    const vs = deLista(l.id).filter(v => !texto || (v.titulo + " " + v.autor + " " + v.resumen).toLowerCase().includes(texto));
+    if (!deLista(l.id).length && !texto) return `<section class="estante prox"><div class="container">
+      <div class="est-head"><div><p class="eyebrow">${esc(l.antetitulo || "Lista")}</p><h2>${esc(l.titulo)}</h2>
+        <p class="desc">${esc(l.descripcion)}</p></div></div>
+      <p class="soon">${esc(l.proximamente || "Próximamente.")}</p></div></section>`;
+    if (!vs.length) return "";
+    total += vs.length;
+    const n = deLista(l.id).filter(v => vistos.has(ID(v))).length;
+    return `<section class="estante"><div class="container">
+      <div class="est-head"><div>
+        <p class="eyebrow">${esc(l.antetitulo || "Lista")}</p>
+        <h2>${esc(l.titulo)}</h2>
+        <p class="desc">${esc(l.descripcion)}</p></div>
+        <span class="est-prog">${n} de ${deLista(l.id).length} vistos</span></div>
+      <div class="vgrid${l.ruta ? " dos" : ""}">${vs.map(v => `
+        <button class="card" type="button" data-i="${v.i}">
+          <span class="th"><img src="${MINI(v)}" alt="" loading="lazy">
+            <span class="play">${ICON_PLAY}</span>
+            ${v.nivel ? `<span class="badge nivel">${esc(v.nivel)}</span>` : ""}
+            ${vistos.has(ID(v)) ? `<span class="badge visto">${ICON_CHECK} Visto</span>` : ""}
+            ${v.duracion ? `<span class="badge">${esc(v.duracion)}</span>` : ""}</span>
+          <span class="tx"><span class="t">${esc(v.titulo)}</span><span class="m">${esc(v.autor)}</span></span>
+        </button>`).join('')}</div>
+    </div></section>`;
+  }).join('');
+  document.getElementById('vacio').hidden = total > 0;
+}
+document.getElementById('estantes').addEventListener('click', e => {
+  const b = e.target.closest('.card'); if (b) abrir(VIDEOS[b.dataset.i], b);
+});
+
+/* Ficha emergente a la altura del vídeo pulsado */
+const modal = document.getElementById('modal'), caja = document.getElementById('modal-box');
+let enFicha = null, origen = null;
+function mostrar(v) {
+  enFicha = v;
+  const l = lista(v.lista), vs = deLista(v.lista), k = vs.indexOf(v);
+  document.getElementById('m-lista').textContent = l.titulo + (v.nivel ? " · " + v.nivel : "");
+  document.getElementById('m-title').textContent = v.titulo;
+  document.getElementById('m-autor').textContent = v.autor + (v.duracion ? " · " + v.duracion : "");
+  document.getElementById('m-player').innerHTML =
+    `<iframe src="${SRC(v, true)}" title="${esc(v.titulo)}" allowfullscreen allow="autoplay *; fullscreen *; encrypted-media *"></iframe>`;
+  const ap = v.aprenderas || [];
+  document.getElementById('m-casos').innerHTML = ap.length ? `<h3>${v.lista === "casos" || v.lista === "docente" ? "Casos de uso que verás" : "Qué aprenderás"}</h3><ul>${ap.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : "";
+  pintarVistoFicha();
+  document.getElementById('m-prev').disabled = k <= 0;
+  document.getElementById('m-next').disabled = k >= vs.length - 1;
+}
+function pintarVistoFicha() {
+  const b = document.getElementById('m-visto'), si = vistos.has(ID(enFicha));
+  b.setAttribute('aria-pressed', si);
+  b.innerHTML = ICON_CHECK + `<span>${si ? "Visto" : "Marcar como visto"}</span>`;
+}
+function abrir(v, desde) {
+  origen = desde;
+  mostrar(v);
+  const alto = document.documentElement.scrollHeight;
+  modal.style.height = alto + "px";
+  modal.classList.add('open');
+  const y = desde.getBoundingClientRect().top + window.scrollY;
+  caja.style.top = Math.max(16, Math.min(y - 40, alto - caja.offsetHeight - 16)) + "px";
+  modal.querySelector('.close-modal').focus({preventScroll:true});
+}
+function cerrar() {
+  modal.classList.remove('open');
+  document.getElementById('m-player').innerHTML = "";   /* detiene el vídeo */
+  if (origen && document.body.contains(origen)) origen.focus({preventScroll:true});
+}
+document.getElementById('m-visto').addEventListener('click', () => {
+  vistos.has(ID(enFicha)) ? vistos.delete(ID(enFicha)) : vistos.add(ID(enFicha));
+  guardar(); pintarVistoFicha(); pintarEstantes(); pintarSigue();
+  if (enFicha === actual) reproducir(actual, false, false);
+});
+const paso = d => { const vs = deLista(enFicha.lista); mostrar(vs[vs.indexOf(enFicha) + d]); };
+document.getElementById('m-prev').addEventListener('click', () => paso(-1));
+document.getElementById('m-next').addEventListener('click', () => paso(1));
+modal.querySelector('.close-modal').addEventListener('click', cerrar);
+modal.addEventListener('click', e => { if (e.target === modal) cerrar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) cerrar(); });
+
+/* Cabecera: el primer vídeo, listo para verse */
+(function pintaCabecera(){
+  const v = VIDEOS[0], feat = document.getElementById('feat'); if (!v) { feat.remove(); return; }
+  const l = lista(v.lista);
+  feat.innerHTML = `
+    <div class="fplayer" id="fplayer" style="background-image:url('${MINI(v).replace('/width/640/height/360','/width/960/height/540')}')">
+      <button class="fposter" type="button" id="fposter" aria-label="Ver «${esc(v.titulo)}»"><span class="fplay" aria-hidden="true">${ICON_PLAY}</span></button>
+    </div>
+    <div>
+      <span class="ftag">Empieza aquí${v.nivel ? " · " + esc(v.nivel) : ""}</span>
+      <h2>${esc(v.titulo)}</h2>
+      <p class="fres">${esc(v.resumen || v.autor)}</p>
+      ${v.pregunta ? `<div class="fpiensa"><b>Para pensar en tu asignatura</b><span>${esc(v.pregunta)}</span></div>` : ""}
+    </div>`;
+  document.getElementById('fposter').addEventListener('click', () => {
+    document.getElementById('fplayer').innerHTML = `<iframe src="${SRC(v, true)}" title="${esc(v.titulo)}" allowfullscreen allow="autoplay *; fullscreen *; encrypted-media *"></iframe>`;
+  });
+})();
+
+reproducir(actual, false, false);
+pintarEstantes();
+</script>
+</body>
+</html>

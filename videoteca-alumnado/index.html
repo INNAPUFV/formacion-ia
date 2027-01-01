@@ -111,6 +111,9 @@
   .modal-body p.res{margin:14px 0 14px;font-size:16px;line-height:1.5}
   .modal-body .reto{background:#fff0f2;border:1px solid #ffd0d7;color:var(--dark)}
   .modal-body .reto b{color:var(--rasp)}
+  .casos{margin:0 0 14px}
+  .casos b{display:block;font-family:var(--slab);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+  .casos ul{margin:0;padding-left:20px;font-size:15px;line-height:1.5}
   .marcar{margin-top:14px;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;border:2px solid #d5e2f3;background:#fff;color:var(--blue);cursor:pointer}
   .marcar[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 
@@ -176,6 +179,7 @@
     <div class="modal-body">
       <div class="player" id="m-player"></div>
       <p class="res" id="m-res"></p>
+      <div class="casos" id="m-casos" hidden></div>
       <div class="reto"><b>Pruébalo tú</b><span id="m-reto"></span></div>
       <button class="marcar" id="m-visto" aria-pressed="false">Marcar como visto</button>
     </div>
@@ -189,27 +193,48 @@
    - tema: comprobar · estudiar · organizarme · escribir
    - entry y widget salen del código de inserción de Kaltura
      (Compartir → Insertar). Vacíos = el vídeo sale como «Muy pronto».
+   - Para un vídeo de YouTube, en lugar de entry y widget pon yt:"ID".
    - miniatura (opcional): imagen de la carpeta img/. Si se deja vacía
-     y hay entry, se usa la miniatura de Kaltura.
+     se usa la de Kaltura o la de YouTube.
+   - gancho: lo que se lee bajo la miniatura (la miniatura ya lleva el
+     título): la pregunta que resuelve o una frase gancho.
+   - casos (opcional): lista «Lo que verás» de la ficha.
    ===================================================================== */
 const VIDEOS = [
-  { titulo:"Pídele pruebas", duracion:"50 s", tema:"comprobar", herramienta:"Gemini Notebook",
+  { titulo:"Pídele pruebas", gancho:"¿Y si se lo está inventando?", duracion:"50 s", tema:"comprobar", herramienta:"Gemini Notebook",
     entry:"1_vyw08knd", widget:"1_qun4l3zz", miniatura:"img/pidele-pruebas.jpg",
     resumen:"Una respuesta puede sonar perfecta y ser falsa. Aprende a comprobar de dónde sale.",
     reto:"Pregúntale algo que no habéis dado en clase y mira qué te contesta." },
   /* --- De prueba: los tres tutoriales de Gemini del profesorado --- */
-  { titulo:"Gemini Notebook básico", duracion:"", tema:"estudiar", herramienta:"Gemini Notebook",
+  { titulo:"Gemini Notebook básico", gancho:"Tus apuntes te responden", duracion:"", tema:"estudiar", herramienta:"Gemini Notebook",
     entry:"1_azsehb7g", widget:"1_0i6m9xqf", miniatura:"",
     resumen:"Tu asignatura, en un cuaderno inteligente.",
     reto:"Sube los apuntes de un tema y pídele un resumen de cinco líneas." },
-  { titulo:"Gemini básico", duracion:"", tema:"organizarme", herramienta:"Gemini",
+  { titulo:"Gemini básico", gancho:"Tu primer chat con la cuenta UFV", duracion:"", tema:"organizarme", herramienta:"Gemini",
     entry:"1_qf12vsyw", widget:"1_e5pgfpqg", miniatura:"",
     resumen:"Primeros pasos con tu cuenta UFV.",
     reto:"Entra con tu cuenta UFV y pídele un plan de estudio para esta semana." },
-  { titulo:"Gemini Notebook a fondo", duracion:"", tema:"estudiar", herramienta:"Gemini Notebook",
+  { titulo:"Gemini Notebook a fondo", gancho:"Saca todo el partido a tus fuentes", duracion:"", tema:"estudiar", herramienta:"Gemini Notebook",
     entry:"1_buksg7kv", widget:"1_rpa9glcw", miniatura:"",
     resumen:"Todas las funciones, con una asignatura real.",
-    reto:"Genera un cuestionario con tus fuentes y respóndelo sin mirar." }
+    reto:"Genera un cuestionario con tus fuentes y respóndelo sin mirar." },
+  /* --- Casos de uso de Alejavi Rivera (YouTube): solo se listan los casos para estudiar --- */
+  { titulo:"Cómo usar Gemini Notebook de 0 a experto", gancho:"Idiomas, historia y PDF imposibles", duracion:"", tema:"estudiar", herramienta:"Gemini Notebook",
+    yt:"XtrZzfPwCyE", resumen:"Tres formas de estudiar con tus fuentes: un idioma, un tema de historia y un PDF denso.",
+    casos:["Aprender un idioma (B1–B2) con pódcast y tarjetas de repaso","Investigar un tema de historia y verlo en infografía y minidocumental","Convertir un PDF denso en cuestionarios e informes interactivos"],
+    reto:"Sube el PDF más largo de una asignatura y pídele un cuestionario de diez preguntas." },
+  { titulo:"Cómo usar NotebookLM de 0 a experto", gancho:"Un profe 24/7 con tus apuntes", duracion:"", tema:"estudiar", herramienta:"Gemini Notebook",
+    yt:"0xg49Hw-g4A", resumen:"Vídeos explicativos, mapas mentales y audio para practicar la pronunciación, a partir de tus fuentes.",
+    casos:["Practicar la pronunciación de un idioma con audio y tarjetas","Vídeos explicativos narrados a tu medida","Mapas mentales que puedes descargar"],
+    reto:"Pídele un mapa mental del tema que peor llevas y repásalo antes de clase." },
+  { titulo:"Google arrasa con su nueva IA: 8 casos", gancho:"¿500 páginas? Vamos por partes", duracion:"", tema:"estudiar", herramienta:"Gemini Notebook",
+    yt:"sOwtfYEGFQw", resumen:"Cómo estudiar documentos enormes con tarjetas de repaso y cuestionarios por dificultad.",
+    casos:["Tarjetas de repaso con huecos y botón «Explicar»","Cuestionarios por nivel de dificultad"],
+    reto:"Pídele tarjetas de repaso de un solo capítulo y responde sin mirar." },
+  { titulo:"Nuevo Gemini Notebook 2.0 y otras novedades de Google", gancho:"Cuestionarios de menos a más", duracion:"", tema:"estudiar", herramienta:"Gemini Notebook",
+    yt:"DG4ttsgzWpM", resumen:"Pide al chat una serie de cuestionarios que suben de dificultad, tema a tema.",
+    casos:["Cinco cuestionarios ordenados de menor a mayor dificultad"],
+    reto:"Pide tres cuestionarios de un tema, del más fácil al más difícil, y mira hasta dónde llegas." }
 ];
 
 /* PRÓXIMAS PÍLDORAS · tarjetas «Pronto» para que la página no parezca vacía.
@@ -233,12 +258,14 @@ const nombreTema = id => (TEMAS.find(t => t.id === id) || {nombre:id}).nombre;
 const KALTURA = (e,w,auto) => "https://cdnapisec.kaltura.com/p/2615412/embedPlaykitJs/uiconf_id/54497012?iframeembed=true&entry_id=" + e +
   "&config%5Bprovider%5D=" + encodeURIComponent(JSON.stringify({widgetId:w})) +
   "&config%5Bplayback%5D=" + encodeURIComponent(JSON.stringify({startTime:0, autoplay:!!auto}));
-const miniatura = v => v.miniatura || (v.entry ? `https://cdnapisec.kaltura.com/p/2615412/thumbnail/entry_id/${v.entry}/width/960` : "");
-const clave = v => "vt-alum-visto:" + (v.entry || v.titulo);
+const miniatura = v => v.miniatura || (v.yt ? `https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg` : v.entry ? `https://cdnapisec.kaltura.com/p/2615412/thumbnail/entry_id/${v.entry}/width/960` : "");
+const hayVideo = v => !!(v.entry || v.yt);
+const clave = v => "vt-alum-visto:" + (v.entry || v.yt || v.titulo);
 const visto = v => { try { return localStorage.getItem(clave(v)) === "1"; } catch(e) { return false; } };
 const setVisto = (v,on) => { try { on ? localStorage.setItem(clave(v),"1") : localStorage.removeItem(clave(v)); } catch(e) {} };
 
 function playerHTML(v, auto){
+  if (v.yt) return `<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?rel=0${auto ? "&autoplay=1" : ""}" title="${esc(v.titulo)}" allowfullscreen allow="autoplay *; fullscreen *; encrypted-media *"></iframe>`;
   if (v.entry) return `<iframe src="${KALTURA(v.entry, v.widget, auto)}" title="${esc(v.titulo)}" allowfullscreen allow="autoplay *; fullscreen *; encrypted-media *"></iframe>`;
   return `<span class="pronto-v">Muy pronto</span>${v.duracion ? `<span class="dur">${esc(v.duracion)}</span>` : ""}`;
 }
@@ -250,13 +277,13 @@ function pintaDestacado(){
   const img = miniatura(v);
   feat.innerHTML = `
     <div class="player" id="hero-player" style="${img ? `background-image:url('${img}')` : ""}">
-      ${v.entry
+      ${hayVideo(v)
         ? `<button class="poster" id="hero-play" aria-label="Ver «${esc(v.titulo)}»"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>${v.duracion ? `<span class="dur">${esc(v.duracion)}</span>` : ""}</button>`
         : playerHTML(v)}
     </div>
     <div class="feat-info">
       <span class="tag">Nuevo · ${esc(nombreTema(v.tema))}</span>
-      <h2>${esc(v.titulo)}</h2>
+      <h2>${esc(v.gancho || v.titulo)}</h2>
       <p>${esc(v.resumen)}</p>
       <div class="reto"><b>Pruébalo tú</b><span>${esc(v.reto)}</span></div>
     </div>`;
@@ -297,9 +324,9 @@ function aplicaFiltro(){
 function pintaTarjetas(){
   const vids = VIDEOS.map((v,i) => {
     const img = miniatura(v);
-    return `<li data-tema="${esc(v.tema)}" data-tipo="video"><button class="card" data-i="${i}" aria-haspopup="dialog">
+    return `<li data-tema="${esc(v.tema)}" data-tipo="video"><button class="card" data-i="${i}" aria-haspopup="dialog" aria-label="${esc(v.titulo)}. ${esc(v.gancho || "")}">
       <span class="thumb" style="${img ? `background-image:url('${img}')` : ""}">${visto(v) ? `<span class="visto">Visto</span>` : ""}${v.duracion ? `<span class="dur">${esc(v.duracion)}</span>` : ""}</span>
-      <span class="body"><span class="tema">${esc(nombreTema(v.tema))}</span><span class="tit">${esc(v.titulo)}</span><span class="res">${esc(v.resumen)}</span></span>
+      <span class="body"><span class="tema">${esc(nombreTema(v.tema))}</span><span class="tit">${esc(v.gancho || v.titulo)}</span><span class="res">${esc(v.resumen)}</span></span>
     </button></li>`;
   });
   const prox = PRONTO.map(p => `<li data-tema="${esc(p.tema)}" data-tipo="pronto"><div class="soon">
@@ -324,8 +351,10 @@ function abrir(i, boton){
   const mp = document.getElementById('m-player'); const img = miniatura(v);
   mp.style.backgroundImage = img ? `url('${img}')` : "";
   mp.innerHTML = playerHTML(v, true);
-  const mv = document.getElementById('m-visto'); mv.hidden = !v.entry; mv.setAttribute('aria-pressed', visto(v)); mv.textContent = visto(v) ? "Visto ✓" : "Marcar como visto";
-  if (v.entry) setVisto(v, true);
+  document.getElementById('m-casos').innerHTML = v.casos && v.casos.length ? `<b>Lo que verás</b><ul>${v.casos.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : "";
+  document.getElementById('m-casos').hidden = !(v.casos && v.casos.length);
+  const mv = document.getElementById('m-visto'); mv.hidden = !hayVideo(v); mv.setAttribute('aria-pressed', visto(v)); mv.textContent = visto(v) ? "Visto ✓" : "Marcar como visto";
+  if (hayVideo(v)) setVisto(v, true);
   modal.style.height = document.documentElement.scrollHeight + "px";
   modal.classList.add('open');
   const box = document.getElementById('m-box');
