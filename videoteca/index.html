@@ -31,7 +31,7 @@
   .top .eyebrow{margin:0 0 10px}
   .top h1{font-family:var(--font-slab); font-weight:800; text-transform:uppercase; font-size:clamp(2.2rem,5.4vw,3.4rem); line-height:.98; letter-spacing:-.01em; margin:0 0 12px; max-width:none; color:#fff; animation:entra .7s cubic-bezier(.2,.7,.2,1) both}
   .top h1 em{font-style:normal; color:var(--ufv-sky)}
-  .top p.sub{font-size:1.05rem; line-height:1.5; color:var(--on-dark); max-width:52ch; margin:0 0 6px}
+  .top p.sub{font-size:1.05rem; line-height:1.5; color:var(--on-dark); max-width:52ch; margin:0 0 24px}
   .top .meta{margin:0 0 24px; font-size:.9rem; color:var(--on-dark)}
   .top .meta b{color:#fff; font-weight:600}
   @keyframes entra{from{opacity:0; transform:translateY(18px)} to{opacity:1; transform:none}}
@@ -130,7 +130,6 @@
       <p class="eyebrow">Formación docente · UFV</p>
       <h1>Videoteca <em>de IA</em></h1>
       <p class="sub">Tutoriales, webinars y experiencias para enseñar con IA en la UFV.</p>
-      <p class="meta" id="meta">Instituto de Innovación en el Aprendizaje</p>
       <div class="feat" id="feat"></div>
     </div>
   </section>
@@ -301,8 +300,6 @@ const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify([...vis
 const visto = v => vistos.has(ID(v));
 const marca = (v,on) => { on ? vistos.add(ID(v)) : vistos.delete(ID(v)); guardar(); };
 
-document.getElementById('meta').innerHTML =
-  `Instituto de Innovación en el Aprendizaje · <b>${VIDEOS.length} vídeos</b> · <b>${LISTAS.length} temas</b>`;
 
 /* Cabecera: el primer vídeo, listo para verse */
 (function pintaDestacado(){
