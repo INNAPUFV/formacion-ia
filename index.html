@@ -49,8 +49,7 @@
   .videos .eyebrow{color:var(--ufv-accent)}
   .videos h2{font-family:var(--font-title); font-weight:400; font-size:clamp(1.8rem,3.6vw,2.4rem); line-height:1.12; color:var(--heading); margin:0 0 10px; max-width:24ch; text-wrap:balance}
   .videos .lead{color:var(--muted); font-size:1.05rem; line-height:1.6; margin:0 0 32px; max-width:62ch}
-  .vgrid{display:grid; grid-template-columns:1fr 1fr; gap:28px}
-  .vgrid > .vcard:nth-child(3):last-child{grid-column:1 / -1}
+  .vgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}   /* los 3 vídeos en una línea (2-1-2027) */
   .vframe{position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#e9eef5}
   .vframe iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
   .vsoon{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:var(--muted); font-size:.9rem}
@@ -60,8 +59,10 @@
   .vcap b{flex:none; font-family:var(--font-title); font-weight:600; font-size:1.5rem; line-height:1; color:var(--ufv-primary); padding-bottom:6px; border-bottom:3px solid var(--ufv-sky)}
   .vcap span{font-family:var(--font-title); font-weight:500; font-size:1.25rem; line-height:1.25; color:var(--heading)}
   .vcap small{display:block; margin-top:6px; font-family:var(--font-body); font-size:.9rem; line-height:1.5; color:var(--muted)}
-  .vcard{margin:0; padding:14px 14px 20px; border-radius:18px; background:#fff; border:1px solid #dde6f0; box-shadow:0 14px 36px rgba(0,56,101,.10)}
+  .vcard{margin:0; padding:10px 10px 16px; border-radius:18px; background:#fff; border:1px solid #dde6f0; box-shadow:0 14px 36px rgba(0,56,101,.10)}
   .vtag,.vcap{margin-left:6px; margin-right:6px}
+  .vgrid .vcap b{font-size:1.2rem} .vgrid .vcap span{font-size:1.02rem} .vgrid .vcap small{font-size:.8rem}
+  @media (max-width:720px){ .vgrid{grid-template-columns:1fr; gap:22px} .vgrid .vcap b{font-size:1.5rem} .vgrid .vcap span{font-size:1.25rem} .vgrid .vcap small{font-size:.9rem} }
   /* Banner de ayuda a todo el ancho, pegado a la franja de vídeos */
   .ayuda{padding:0}
   .ayuda .container{max-width:none; padding:0}
